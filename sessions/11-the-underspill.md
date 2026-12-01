@@ -5,7 +5,7 @@ slug: the-underspill
 type: session
 session_number: 11
 played: 2026-11-19
-players_present: []
+players_present: [Rob, Morgan, Nathan, David]
 origin: merged
 tags: [agent, underspill, bar-bar-clan, gemified, underdark, escape]
 created: 2026-12-01
@@ -53,11 +53,11 @@ They made it to the end and rode the elevator up.
   end of playtime, so Node J's fight with Big Bar-Bar never happened.
 - **Different at the table from the file:** the party woke on a pile of zombie dinosaur corpses
   rather than a rock shelf, Agent framed it as a minigame, and it was giant bells, not war drums.
-- **Open:** which ending applies. Clean Away if Big Bar-Bar lost the trail; Out, But Followed if he
-  knows where they came up and becomes a surface hunter. Not decided.
-- **Gaps in the notes:** the Gem Works itself, how the thralls were dealt with, any loot (including
-  whether anyone got the [Thorn Belt](../items/thorn-belt-of-the-hollow-world.md)), and who was at
-  the table. The play date (2026-11-19) is assumed from the every-other-Thursday schedule.
+- **Ending: Clean Away.** Big Bar-Bar does not know where the party came up.
+- **Thorn Belt not awarded.** The party did not get the
+  [Thorn Belt of the Hollow World](../items/thorn-belt-of-the-hollow-world.md); it still needs to be
+  placed in a later session.
+- **Gaps in the notes:** the Gem Works itself, how the thralls were dealt with, and any other loot.
 
 ---
 
