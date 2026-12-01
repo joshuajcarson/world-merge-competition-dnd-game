@@ -6,7 +6,7 @@ type: faction
 origin: unknown
 tags: [crowd-favorite, previous-cohort, undefeated, blood-bowl, session-8, bugbear, the-underspill]
 created: 2026-10-22
-updated: 2026-11-19
+updated: 2026-12-01
 source: campaign-chronicle
 player_known: false
 needs_detail: true
@@ -50,8 +50,9 @@ favorite does that. The audience adores them for it.
 
 ## What the Party Knows
 
-Only that Agent announced them as undefeated, until
-[The Underspill](../../encounters/the-underspill.md), where they hear the drums first.
+Agent announced them as undefeated, and in [Session 11](../../sessions/11-the-underspill.md) said they
+had joined the hunt in the Underdark. The party heard what sounded like a hunting party and got away
+without fighting Big Bar-Bar.
 
 ## DM Only
 
