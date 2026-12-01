@@ -21,6 +21,7 @@ the `encounter-weaver` skill.
 - [A Glitch](a-glitch.md) — Session 9: the level 4 party crosses a Territory Map hex toward Meridian Peak, contests a Pylon against the Cult of the Swan and the Aether Hornback herd it is steering, and then finds a shed where Agent goes silent.
 - [The Blue Wave](the-blue-wave.md) — the level 5 party heads west out of the shed's dead zone, gets a hidden per-player visit from Agent demanding back in, crosses a grassland valley, and fights a grudge-holding necromancer's zombie dinosaur herd before a distant dam explodes and sends a very blue wave down the valley.
 - [The Underspill](the-underspill.md) — the level 5 party wakes lost in the Underdark after the Blue Wave, picks its own path through flooding, poison gas, faerzress mazes, spores, and a collapsing bridge, and escapes gemified, duergar, and the undefeated Bar-Bar Clan back to the surface.
+- [Open Season](open-season.md) — Session 12: the Mall People spend Agent's Recall Privilege to pull the level 5 party home, where giant Aether Coyotes are hunting the mall's geese; a Wreckage track decides how much of Briarwood survives the night.
 
 ---
 

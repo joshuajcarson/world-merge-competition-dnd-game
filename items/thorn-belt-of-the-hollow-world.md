@@ -8,7 +8,7 @@ item_type: wondrous
 attunement: "Requires Attunement"
 origin: unknown
 theme: "bleeding thorns, a war ended by ending everyone"
-tags: [belt, bar-bar-clan, bleed, trophy, the-underspill]
+tags: [belt, bar-bar-clan, bleed, trophy, the-underspill, open-season]
 charges: 2
 cursed: false
 created: 2026-11-19
@@ -31,6 +31,10 @@ A belt of braided green-black vine, studded with thorns that all curve inward to
 ## DM Notes
 
 - **Why it's here:** it is the clan's trophy, carried by one of the [Bar-Bar Brutes](../encounters/the-underspill.md) in The Underspill. The clan took it from a world it invaded and wiped out, so it's a prize any Bar-Bar would be proud of.
+- **Where it drops now:** never awarded in [Session 11](../sessions/11-the-underspill.md). It is
+  [Agent](../world/npcs/agent.md)'s *Home Defense Bonus* in [Open Season](../encounters/open-season.md):
+  Agent pulled it off the clan's trail as "salvage rights" and hands it over if the mall holds. On
+  that encounter's **One Goose Short** ending it becomes a bounty on Moonmaw's pack instead.
 - **Hooks:** the plant-folk and their world are gone, and nobody in the party has heard of either. The name "Hollow World" is only what the belt is called now, so decide who named it, or leave it unexplained. Agent would love to bring up how the clan "ended an entire war." What exactly the Bar-Bar did there is the kind of question that makes the clan sound more dangerous.
 - **The leaves:** the kill-leaves are only flavor. If the party asks, they match the kill count and nothing else.
 - **Balance note:** at 3d8 plus a bleed of 1d8 per turn, a charge is roughly the output of a 3rd-level spell, which is what a Rare item can carry. It adds no accuracy and no AC. Because kills refund charges, a fighter who keeps killing can use it nearly every round against weak enemies, and that is the intended feel. Bleeding does not stack. If it's too strong, make the bleed need a Medicine check from the target's ally to end, or drop it to 1d6. A bump to Very Rare would allow 4d8 and a stacking bleed.
