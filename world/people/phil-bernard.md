@@ -6,7 +6,7 @@ type: pc
 origin: earth
 tags: [earth, session-zero, briarwood-mall, half-dwarf, mall-king, militia]
 created: 2026-08-28
-updated: 2026-09-24
+updated: 2026-12-01
 source: campaign-chronicle
 player_known: true
 player: Rob
@@ -71,6 +71,10 @@ Session 7: went out with the party after the golden goose. Spent his
 downtime working on his salute and failed his check to learn how to act
 like a king, again, making hardly any progress. See
 [Session 7](../../sessions/07-the-golden-goose.md).
+
+Session 11: found the party a boat to escape down the Underdark river ahead of the
+[Bar-Bar Clan](../factions/bar-bar-clan.md). See
+[Session 11](../../sessions/11-the-underspill.md).
 
 ## DM Only
 

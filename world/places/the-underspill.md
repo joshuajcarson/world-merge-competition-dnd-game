@@ -6,7 +6,7 @@ type: place
 origin: merged
 tags: [faerun, underdark, faerzress, duergar, gemified, bar-bar-clan, the-blue-wave, the-underspill]
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-01
 source: encounter-weaver
 player_known: false
 needs_detail: true
@@ -39,8 +39,9 @@ duergar gem-mine with two ways back to daylight.
 
 ## What the Party Knows
 
-Nothing yet. They arrive unconscious, at the start of
-[The Underspill](../../encounters/the-underspill.md).
+Washed down here by the Blue Wave in [Session 11](../../sessions/11-the-underspill.md): a rising
+river, ringing bells, a path of explosive crystals and thralls, a mushroom tunnel that threatens
+sanity, and an elevator up and out.
 
 ## DM Only
 

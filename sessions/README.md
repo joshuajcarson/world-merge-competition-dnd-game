@@ -2,6 +2,7 @@
 
 Session notes, newest first. Each note has a player-facing recap and a DM-only section.
 
+- **11** · 2026-11-19 — [The Underspill](11-the-underspill.md)
 - **10** · 2026-11-05 — [The Wall of Water](10-the-wall-of-water.md)
 - **09** · 2026-10-22 — [A Glitch in the Signal](09-a-glitch-in-the-signal.md)
 - **08** · 2026-10-08 — [Pylons and Moonshine](08-pylons-and-moonshine.md)
