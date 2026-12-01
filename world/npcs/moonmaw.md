@@ -14,6 +14,7 @@ role: "Alpha of the Aether Coyote pack that hunts Briarwood's geese"
 faction: null
 status: alive
 first_seen: null
+image: assets/images/npcs/moonmaw.png
 ---
 
 # Moonmaw
@@ -28,7 +29,7 @@ voices better than they do.
 `.claude/skills/campaign-chronicle/references/monster-art-style.md`.
 
 ```
-A 3D-rendered creature deliberately corrupted like a damaged digital file — datamoshing artifacts, torn and smeared polygon edges, color-channel splitting, streaks of pixel-sorted noise bleeding across parts of the image, set against a flat dark void. A huge hulking coyote with a silver-grey and pale purple coat, a ridge of bristling fur along its spine, tall pointed ears, glowing yellow eyes, a wide grinning muzzle with one oversized curved fang hanging past its lip, standing facing forward with its head low, sickly mold-green glitch streaks pouring off the long fang and its open jaws. The overall effect should feel like watching something try to render correctly and fail.
+A 3D-rendered creature deliberately corrupted like a damaged digital file — datamoshing artifacts, torn and smeared polygon edges, color-channel splitting, streaks of pixel-sorted noise bleeding across parts of the image, set against a flat dark void. A huge hulking furry coyote with a thick shaggy silver-grey and pale purple fur coat, tall pointed ears, glowing yellow eyes, a wide grinning muzzle with one oversized curved fang hanging past its lip, standing facing forward with its head low, sickly mold-green glitch streaks pouring off the long fang and its open jaws. The overall effect should feel like watching something try to render correctly and fail.
 ```
 
 ## What the Party Knows

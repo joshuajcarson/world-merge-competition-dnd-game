@@ -11,6 +11,7 @@ source: campaign-chronicle
 player_known: false
 origin_species: "Aether World predator"
 challenge_band: "CR 1-5, pack hunters and tricksters"
+image: assets/images/races/aether-coyotes.png
 ---
 
 # Aether Coyotes

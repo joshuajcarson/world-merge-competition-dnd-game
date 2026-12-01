@@ -41,6 +41,8 @@ SOURCES = {
     "gem-works-duergar": "assets/images/npcs/gem-works-duergar.png",
     "bar-bar-brute": "assets/images/npcs/bar-bar-brute.png",
     "big-bar-bar": "assets/images/npcs/big-bar-bar.png",
+    "aether-coyote": "assets/images/races/aether-coyotes.png",
+    "moonmaw": "assets/images/npcs/moonmaw.png",
 }
 
 

@@ -244,6 +244,50 @@ npcs["big-bar-bar"] = {
     "reactions": [{"name": "Can't Outrun Me", "desc": "When a creature within 20 feet of him moves, he makes one Long Reach attack against it. On a hit, the target's speed becomes 0 until the end of its turn."}],
 }
 
+COYOTE_TRAITS = [
+    {"name": "Pack Tactics", "desc": "Advantage on an attack roll against a creature if at least one of its allies is within 5 feet of the creature and the ally isn't incapacitated."},
+    {"name": "Goose Hunter", "desc": "Advantage on attack rolls against geese and goose-folk."},
+    {"name": "Mimicry", "desc": "Mimics voices and animal sounds it has heard. A creature that hears them can tell they are imitations with a successful DC 13 Wisdom (Insight) check."},
+]
+COYOTE_BIO = "Giant Aether trickster pack hunter from Open Season. Laughs while it hunts, copies voices, and hunts anything goose-shaped. Flees below half HP if it can see no other coyote."
+
+npcs["aether-coyote"] = {
+    "name": "Aether Coyote", "size": "Large", "type": "monstrosity", "alignment": "Unaligned",
+    "ac": {"value": 13, "notes": "natural armor"}, "hp": {"average": 39, "formula": "6d10+6"},
+    "speed": "50 ft.", "abilities": {"str": 15, "dex": 16, "con": 13, "int": 6, "wis": 13, "cha": 8},
+    "skills": {"perception": "+3", "stealth": "+5"},
+    "senses": "darkvision 60 ft., passive Perception 13", "languages": "--", "cr": "1",
+    "init_tiebreaker": "@{dexterity}/100", "bio": COYOTE_BIO,
+    "traits": COYOTE_TRAITS,
+    "actions": [
+        atk("Bite", "Melee", "+5", "5 ft.", "2d6+3", "piercing", "Hit: 10 (2d6 + 3) piercing damage. If the target is Medium or smaller, it is grappled (escape DC 13)."),
+    ],
+    "bonus_actions": [{"name": "Static Skip (Recharge 5-6)", "desc": "Teleports up to 30 feet to an unoccupied space it can see, leaving a smear of mold-green static."}],
+}
+
+npcs["moonmaw"] = {
+    "name": "Moonmaw, Coyote Alpha", "size": "Huge", "type": "monstrosity", "alignment": "Unaligned",
+    "ac": {"value": 15, "notes": "natural armor"}, "hp": {"average": 110, "formula": "13d12+26"},
+    "speed": "50 ft.", "abilities": {"str": 19, "dex": 16, "con": 15, "int": 8, "wis": 14, "cha": 12},
+    "saves": {"dex": "+6", "wis": "+5"},
+    "skills": {"perception": "+5", "stealth": "+6", "deception": "+4"},
+    "senses": "darkvision 60 ft., passive Perception 15", "languages": "--", "cr": "5",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": COYOTE_BIO.replace("Giant Aether trickster pack hunter", "Alpha of the Aether Coyote pack") + " Below 28 HP it skips away if it can, and the pack breaks with it.",
+    "traits": COYOTE_TRAITS + [
+        {"name": "Moon Rattle (when first bloodied)", "desc": "15-foot burst centred on it. Each creature in it makes a DC 13 Constitution saving throw, taking 10 (3d6) force damage on a failure or half on a success. Every monitor in range blows out."},
+        {"name": "Trickster's Exit", "desc": "Below 28 hit points it uses Static Skip to flee if it can. The pack breaks with it."},
+    ],
+    "actions": [
+        {"name": "Multiattack", "desc": "Two Bite attacks, or one Bite and one Laughing Howl."},
+        {"name": "Bite", "attack": {"type": "Melee", "tohit": "+7", "distance": "10 ft.", "target": "one target",
+                                    "dmg1": "2d8+4", "type1": "piercing", "dmg2": "1d6", "type2": "force"},
+         "desc": "Hit: 13 (2d8 + 4) piercing plus 3 (1d6) force damage. A Large or smaller target is grappled (escape DC 15); while grappling a creature it can't bite another."},
+        {"name": "Laughing Howl", "desc": "Each creature of its choice within 30 feet that can hear it makes a DC 13 Wisdom saving throw or is frightened until the end of its next turn."},
+    ],
+    "bonus_actions": [{"name": "Static Skip (Recharge 4-6)", "desc": "Teleports up to 30 feet to an unoccupied space it can see, and can take a creature it is grappling with it."}],
+}
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for key, data in npcs.items():

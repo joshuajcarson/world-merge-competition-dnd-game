@@ -283,6 +283,26 @@ the upper balcony, then drops.
 **Wreckage keeps rising during G.** At the end of each round in which a coyote is not engaged by a
 PC or ally, +1 Wreckage.
 
+**Battlemap Prompt.**
+
+```
+Top-down tabletop battlemap, straight overhead angle, evenly lit with no
+hard directional shadows obscuring terrain, clean enough to drop a grid
+over without losing readability. No characters, miniatures, or tokens in
+the scene — terrain and set dressing only. Mundane Earth terrain, indoors:
+the fountain court of a 1990s indoor shopping mall seen from directly above,
+worn beige tile floor, a large round raised stone fountain in the center
+filled with shallow bright blue water and scattered coins, a tall glowing
+crystal pylon standing in the water at the middle of the fountain, small
+vegetable garden beds and planters that survivors have planted on the
+tiles around the fountain, wooden benches, storefronts with closed metal
+security grilles along the edges, scattered white feathers and broken
+skylight glass on the tiles.
+```
+
+![Battlemap: The Fountain Court](../assets/images/encounters/open-season/the-fountain-court.png)
+
+
 ### Ending: Home Field Advantage
 
 *Moonmaw dies or breaks, Wreckage 0-3.* The mall stands. Agent is delighted, awards the

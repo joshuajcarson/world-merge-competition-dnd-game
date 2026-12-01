@@ -1,0 +1,66 @@
+{
+  "name": "Aether Coyote",
+  "size": "Large",
+  "type": "monstrosity",
+  "alignment": "Unaligned",
+  "ac": {
+    "value": 13,
+    "notes": "natural armor"
+  },
+  "hp": {
+    "average": 39,
+    "formula": "6d10+6"
+  },
+  "speed": "50 ft.",
+  "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 13,
+    "int": 6,
+    "wis": 13,
+    "cha": 8
+  },
+  "skills": {
+    "perception": "+3",
+    "stealth": "+5"
+  },
+  "senses": "darkvision 60 ft., passive Perception 13",
+  "languages": "--",
+  "cr": "1",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "Giant Aether trickster pack hunter from Open Season. Laughs while it hunts, copies voices, and hunts anything goose-shaped. Flees below half HP if it can see no other coyote.",
+  "traits": [
+    {
+      "name": "Pack Tactics",
+      "desc": "Advantage on an attack roll against a creature if at least one of its allies is within 5 feet of the creature and the ally isn't incapacitated."
+    },
+    {
+      "name": "Goose Hunter",
+      "desc": "Advantage on attack rolls against geese and goose-folk."
+    },
+    {
+      "name": "Mimicry",
+      "desc": "Mimics voices and animal sounds it has heard. A creature that hears them can tell they are imitations with a successful DC 13 Wisdom (Insight) check."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Bite",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+5",
+        "distance": "5 ft.",
+        "target": "one target",
+        "dmg1": "2d6+3",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 10 (2d6 + 3) piercing damage. If the target is Medium or smaller, it is grappled (escape DC 13)."
+    }
+  ],
+  "bonus_actions": [
+    {
+      "name": "Static Skip (Recharge 5-6)",
+      "desc": "Teleports up to 30 feet to an unoccupied space it can see, leaving a smear of mold-green static."
+    }
+  ]
+}
