@@ -187,10 +187,16 @@ Source: `encounters/open-season.md`. All of it is in the journal folder
 
 | Node | Page | Image | Creatures |
 |---|---|---|---|
+| A The Recall | backdrop, no grid | `maps/open-season__node-a.png` | none (Ironquill, dented plate, is in the art) |
+| B Muster | backdrop, no grid | `maps/open-season__node-b.png` | none |
+| C The Commune Outside | backdrop, no grid | `maps/open-season__node-c.png` | 2-3 Aether Coyotes |
+| D The Rat Runs | backdrop, no grid | `maps/open-season__node-d.png` | 2 Aether Coyotes (Ironquill in the art) |
+| E Sears, Again | backdrop, no grid, page "Node E: Sears, Again (backdrop)" | `maps/open-season__node-e.png` | 2 Aether Coyotes |
+| F Moonmaw Comes In | backdrop, no grid | `maps/open-season__node-f.png` | none |
 | G The Fountain Court | 22x15 grid | `maps/open-season__the-fountain-court.png` | Moonmaw + every coyote still loose |
 
-Nodes A-F have no image. Run them as theater of the mind, or reuse the Session 8 Sears
-page ("Act Two 0 - Sears Garage (pregame)") for Node E.
+There is also a DM-made page "Open Season - Node E - Sears, Again" (22x15 grid) for a
+gridded Sears fight.
 
 | Character | Token | Notes |
 |---|---|---|
