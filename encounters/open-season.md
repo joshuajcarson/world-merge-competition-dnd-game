@@ -153,6 +153,14 @@ coyotes. It killed two of the flock's geese out by the drainage ditch. It hasn't
 
 → Node B.
 
+**Scene Backdrop.** Theater of the mind. Ironquill meets the party at the freight elevator, dent and all.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, a proud rat-man knight standing upright on the right side of the picture, the head of a giant brown rat with round ears, pointed snout and long whiskers, long bare pink tail, wearing full polished steel plate armor, behind him the concrete loading dock of a 1990s American shopping mall at dusk, open steel freight elevator doors glowing with green static light, two ragged refugees holding lanterns and a white goose in the background, stacked pallets
+```
+
+![Scene: The Recall](../assets/images/encounters/open-season/node-a.png)
+
 ### Node B — Muster
 
 **Situation:** Agent puts a countdown on every dead monitor in the mall: **three minutes**. Run
@@ -181,6 +189,14 @@ done badly by the militia instead (no bonus, no penalty).
 At the end of B, the **First Howl** fires. The howling comes from every direction, and some of it is
 in voices. One coyote does a perfect goose honk. Another, very clearly, says *"Geezus?"*
 
+**Scene Backdrop.** Theater of the mind. Three minutes on the clock and the whole mall scrambling.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, the dim two-story promenade of a 1990s indoor shopping mall at night, a store window full of old television sets all glowing with the same green countdown, half-built barricades of shopping carts, mall benches and potted plants, closed metal security grilles, long shadows
+```
+
+![Scene: Muster](../assets/images/encounters/open-season/node-b.png)
+
 ### Node C — The Commune Outside
 
 **Situation:** The refugee commune is tarps, cookfires and a few hundred people between the
@@ -200,6 +216,14 @@ heading for the camp's geese.
 
 **Resolved when:** the camp is empty, or the coyotes here are dead or driven off. A clean resolution
 (camp empty, no one taken) removes 1 Wreckage.
+
+**Scene Backdrop.** Theater of the mind. The commune outside, with the pack at the edge of the light.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, a refugee camp of tarps, tents and small cookfires spread across a cracked weedy parking lot at night, the lit glass entrance of a 1990s shopping mall behind it, at the edge of the darkness several huge lean coyote silhouettes with glowing yellow eyes
+```
+
+![Scene: The Commune Outside](../assets/images/encounters/open-season/node-c.png)
 
 ### Node D — The Rat Runs
 
@@ -227,6 +251,14 @@ fast, coming out anywhere. Bites have already turned up in the security office.
 
 **Resolved when:** both coyotes are dead, sealed in, or fled.
 
+**Scene Backdrop.** Theater of the mind. Ironquill leads the ratkin through the service corridors.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, a narrow dim service corridor behind a 1990s shopping mall, exposed pipes, buzzing fluorescent tubes, red exit signs, a row of janitor closet doors, a proud rat-man knight standing upright, the head of a giant brown rat with round ears, pointed snout and long whiskers, long bare pink tail, wearing full polished steel plate armor, a deep crumpled caved-in dent smashed into the center of his shiny breastplate, holding up a lantern, a few smaller rat-folk in mismatched armor behind him, glowing yellow eyes watching from a broken air vent
+```
+
+![Scene: The Rat Runs](../assets/images/encounters/open-season/node-d.png)
+
 ### Node E — Sears, Again
 
 **Situation:** The same Sears, the same auto center, the same roll-up bay doors as Session 8. Dale
@@ -250,6 +282,14 @@ weren't re-hung at B, they're already open and two coyotes are inside, nosing at
 **Resolved when:** the coyotes are dead or flee. Saving the still with its batch intact removes 1
 Wreckage, and Dale owes the party.
 
+**Scene Backdrop.** Theater of the mind. Sears again, the same bay doors the wolves came through.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, the inside of a 1990s department store auto center garage at night, tire racks, hydraulic car lifts, half-open roll-up garage bay doors with darkness outside, a homemade copper moonshine still with barrels and glass jugs barricaded behind workbenches
+```
+
+![Scene: Sears, Again](../assets/images/encounters/open-season/node-e.png)
+
 ### Node F — Moonmaw Comes In
 
 **Situation:** Every coyote in the night stops laughing at once. Then one laugh, deeper than the
@@ -260,6 +300,14 @@ lower-third: *APEX PREDATOR. LOCAL DIET: GOOSE.*
 **What happens:** any front the party never visited adds **+2 Wreckage** now. Any coyote still alive
 and not sealed in goes to the fountain court. Give the party one round to react: a dash, a spell, a
 shout to the militia. → Node G.
+
+**Scene Backdrop.** Theater of the mind. Moonmaw is already inside.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, the two-story fountain court of a 1990s indoor shopping mall at night seen from the upper balcony, a shattered skylight with a full moon above, the huge shadow of a coyote stretched across the tiles below, a glowing violet crystal pylon standing in the fountain, vegetable garden planters around the fountain
+```
+
+![Scene: Moonmaw Comes In](../assets/images/encounters/open-season/node-f.png)
 
 ### Node G — The Fountain Court
 

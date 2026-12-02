@@ -19,7 +19,8 @@ SQUARE = 70
 COLS, ROWS = 22, 15
 # Theater-of-the-mind scenes: 16:9 backdrops, not gridded maps. Resized to the page
 # width (22 squares = 1540 px) keeping aspect, so no stretch and no grid fit.
-BACKDROPS = {"the-underspill/node-a", "the-underspill/node-b", "the-underspill/node-j"}
+BACKDROPS = {"the-underspill/node-a", "the-underspill/node-b", "the-underspill/node-j",
+             "open-season/node-a", "open-season/node-b", "open-season/node-c", "open-season/node-d", "open-season/node-e", "open-season/node-f"}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
