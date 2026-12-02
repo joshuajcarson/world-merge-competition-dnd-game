@@ -73,5 +73,7 @@ something nearby is about to make the same mistake the Cindercrest's prey did.
   — see that encounter's updated DM notes. No fang changed hands at the table;
   don't assume the party has this item unless it's introduced later as a
   belated, out-of-continuity Agent gesture.
+- **Reskinned (Session 12 prep):** this design now drops as
+  [Moonmaw's Fang](moonmaw-fang.md) in [Open Season](../encounters/open-season.md). Don't award both.
 
 [← Back to items](README.md)

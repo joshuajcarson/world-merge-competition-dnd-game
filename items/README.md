@@ -5,9 +5,10 @@ Generated magic items, one file per item, named `<slug>.md`. Written by the `mag
 ## Entries
 
 - [Thorn Belt of the Hollow World](thorn-belt-of-the-hollow-world.md) — Rare wondrous item (Requires Attunement); a Bar-Bar trophy, 2 charges that refill on kills, adds 3d8 piercing and a bleed to a melee hit.
+- [Moonmaw's Fang](moonmaw-fang.md) — Uncommon wondrous item; salvaged from the Aether Coyote alpha, mimics a voice or sound and can track a fled beast (a reskin of the never-claimed Cindercrest fang).
 - [Cohort 18 Slag Ring](cohort-18-slag-ring.md) — Rare ring; salvage from the merge the Administration lost.
 - [Mall Security Keyring](mall-security-keyring.md) — Uncommon wondrous item; a night guard's keys that lock any door for eight hours.
-- [Cindercrest Commendation Fang](cindercrest-commendation-fang.md) — Uncommon wondrous item; Agent's on-camera reward fang, warns of danger and can track a fled beast.
+- [Cindercrest Commendation Fang](cindercrest-commendation-fang.md) — Uncommon wondrous item; Agent's on-camera reward fang, warns of danger and can track a fled beast. *Never claimed; reskinned as Moonmaw's Fang.*
 - [Fulgurite Splinter](fulgurite-splinter.md) — Uncommon wondrous item; single-use, cut from a spent Fulgurite, crush it to release one Overcharge effect.
 - [Protein Shake](protein-shake.md) — Common potion; a GNC shelf item, single-use, heals 2d4+2.
 - [Ginsu Knife](ginsu-knife.md) — Common weapon; an As Seen On TV display unit, single-use, one devastating cut.
