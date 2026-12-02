@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-08-28
 updated: 2026-09-24
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Color Game
+
+## The Hook
+
+Agent pulled every fragment into a flooding arena built for one game: seven tokens, one per band of the spectrum, each one invisible to the naked eye. Hold one and you dodge a demerit. Hold Gamma and you hand a demerit to someone else. Hold nothing when the water wins, and you're the show.
+
+## DM Only
 
 **Note on party tier.** Not confirmed by the table — inferred from actual
 play. Session 1's recap logs two explicit level-ups (after Gnashwhisker,

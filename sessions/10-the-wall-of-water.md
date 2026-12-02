@@ -11,7 +11,7 @@ tags: [agent, the-blue-wave, spillway-valley, roy-teasdale, zombie-dinosaurs, cl
 created: 2026-11-19
 updated: 2026-11-19
 source: campaign-chronicle
-player_known: false
+player_known: true
 ---
 
 # Session 10 — The Wall of Water

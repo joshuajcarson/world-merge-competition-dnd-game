@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-11-05
 updated: 2026-11-05
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Blue Wave
+
+## The Hook
+
+West of the shed, the Spillway Valley. A dam on the horizon, spillways underfoot, and a man who really wanted to talk about the election.
+
+## DM Only
 
 ## Premise
 

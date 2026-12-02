@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-09-03
 updated: 2026-09-24
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Long Climb
+
+## The Hook
+
+The sniper and the man making the goop guys took the Gamma token and ran for higher ground, with the water rising behind them.
+
+## DM Only
 
 **Confirmed in play (Sessions 5-6).** This ran, across two sessions, and
 diverged substantially from the design below — see

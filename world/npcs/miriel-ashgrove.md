@@ -8,7 +8,7 @@ tags: [faerun, scornubel, half-elf, coster-council, refugees, mercenaries, pre-m
 created: 2026-08-03
 updated: 2026-09-24
 source: campaign-chronicle
-player_known: false
+player_known: true
 species: half-elf
 role: "Deputy Registrar of Scornubel's refugee rolls; pressed into standing as Scornubel's 'Queen' at the Color Game, against her own wishes"
 faction: coster-council

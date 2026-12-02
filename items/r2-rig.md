@@ -13,7 +13,7 @@ charges: 0
 cursed: false
 created: 2026-08-27
 source: manual
-player_known: false
+player_known: true
 ---
 
 # The R2 Rig

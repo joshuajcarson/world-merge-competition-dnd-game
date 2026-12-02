@@ -8,7 +8,7 @@ tags: [earth, briarwood-mall, sears, mechanic, session-zero]
 created: 2026-10-08
 updated: 2026-10-08
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 species: human
 role: "Sears auto center mechanic whose tools Dale and Renee stole; now Dale's friend"

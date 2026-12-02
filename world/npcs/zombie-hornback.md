@@ -8,7 +8,7 @@ tags: [undead, zombie, dinosaur, megafauna, encounter-mob, the-blue-wave]
 created: 2026-11-04
 updated: 2026-11-20
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 species: "Aether Hornback (reanimated)"
 role: "Roy Teasdale's raised dinosaur herd in The Blue Wave"

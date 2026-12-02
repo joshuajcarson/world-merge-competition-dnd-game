@@ -8,7 +8,7 @@ tags: [faerun, orc, cult-of-the-swan, chief, the-preening-grounds]
 created: 2026-09-24
 updated: 2026-11-05
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 species: orc
 role: "Chief of the Cult of the Swan; leads by having the most feathers, not the most cunning"

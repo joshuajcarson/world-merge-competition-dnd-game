@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-10-22
 updated: 2026-10-22
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # A Glitch
+
+## The Hook
+
+The road north to Meridian Peak ran across a dusty plain where every animal was Aether-touched, and a Pylon stood waiting for whoever reached it first.
+
+## DM Only
 
 ## Premise
 

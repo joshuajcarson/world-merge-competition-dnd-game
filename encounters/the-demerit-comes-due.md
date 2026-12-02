@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-10-07
 updated: 2026-10-07
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Demerit Comes Due
+
+## The Hook
+
+The demerit from the Color Game came due all at once: Briarwood's Pylon sat exposed in the parking lot, and the first challengers Agent sent showed up to take it.
+
+## DM Only
 
 ## Premise
 

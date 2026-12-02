@@ -11,7 +11,7 @@ tags: [pylons, blood-bowl, aether-wolves, moonshine, sears, hush-concord, deacon
 created: 2026-10-22
 updated: 2026-10-22
 source: campaign-chronicle
-player_known: false
+player_known: true
 ---
 
 # Session 8 — Pylons and Moonshine

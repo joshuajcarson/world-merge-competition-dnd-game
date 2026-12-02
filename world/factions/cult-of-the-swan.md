@@ -8,7 +8,7 @@ tags: [faerun, orc, breakaway, beauty, feathers, the-preening-grounds]
 created: 2026-09-24
 updated: 2026-11-05
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 scope: local
 disposition: hostile

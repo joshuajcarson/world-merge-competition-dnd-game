@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-11-19
 updated: 2026-11-19
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Underspill
+
+## The Hook
+
+The wave dropped the party into the dark under the valley. The bells started ringing, the water started rising, and Agent said there were new contestants for a minigame.
+
+## DM Only
 
 ## Premise
 

@@ -8,7 +8,7 @@ tags: [aether, merged, monster-race, raiders, gold, doombow]
 created: 2026-09-24
 updated: 2026-09-30
 source: encounter-weaver
-player_known: false
+player_known: true
 origin_species: "Aether native — evolved this way, no transformation event"
 challenge_band: "CR 1/4-1, kobold/goblin tier"
 ---

@@ -8,7 +8,7 @@ tags: [gemified, humanoid, encounter-mob, the-underspill]
 created: 2026-11-19
 updated: 2026-11-19
 source: campaign-chronicle
-player_known: false
+player_known: true
 image: assets/images/npcs/gemified-thrall.png
 ---
 

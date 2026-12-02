@@ -8,7 +8,7 @@ tags: [earth, not-texas, meridian-peak, warden, blood-bowl, boss]
 created: 2026-09-03
 updated: 2026-09-24
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 species: human
 role: "Meridian Peak's Warden — pre-merge head of internal compliance and \"viability\" triage; now Sovereign Marsh's second-in-command and her personal guarantee of an escape route"

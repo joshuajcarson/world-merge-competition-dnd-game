@@ -13,7 +13,7 @@ charges: 1
 cursed: false
 created: 2026-10-08
 source: magic-item-forge
-player_known: false
+player_known: true
 ---
 
 # Polaroid One Step, Last Exposure

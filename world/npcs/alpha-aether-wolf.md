@@ -8,7 +8,7 @@ tags: [aether, wolf, alpha, pack, blood-bowl, session-8]
 created: 2026-10-08
 updated: 2026-10-08
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 species: "Aether Wolf (alpha)"
 role: "Leader of the pack released at the Sweethearts of Sears pregame"
@@ -27,8 +27,8 @@ the angrier it gets. One ear is torn, and it watches the cameras.
 
 ## What the Party Knows
 
-Nothing yet. First contact is
-[Sweethearts of Sears](../../encounters/sweethearts-of-sears.md).
+Led the pack that filled the Sears in [Session 8](../../sessions/08-pylons-and-moonshine.md)
+([Sweethearts of Sears](../../encounters/sweethearts-of-sears.md)). Mitch made a nice wolf stew out of it.
 
 ## DM Only
 

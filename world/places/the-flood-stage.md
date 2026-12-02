@@ -8,7 +8,7 @@ tags: [administration, agent, color-game, blood-bowl, arena, constructed]
 created: 2026-09-03
 updated: 2026-09-03
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 region: "An Agent-built arena; location relative to Briarwood Mall is otherwise unclear"
 settlement_type: structure

@@ -8,7 +8,7 @@ tags: [earth, necromancer, undead, election-1992, agent-pet, the-blue-wave]
 created: 2026-11-05
 updated: 2026-11-19
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 species: "human, merge-displaced"
 role: "A former insurance adjustor, still furious that Ross Perot beat Bush in '92, who found necromancy on the other side of the merge and now raises zombie dinosaurs for Agent"

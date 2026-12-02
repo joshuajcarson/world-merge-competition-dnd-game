@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-10-08
 updated: 2026-10-08
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # Sweethearts of Sears
+
+## The Hook
+
+Gary came running from the Mattress King: wolves in the Sears, and Dale was in there with the moonshine.
+
+## DM Only
 
 ## Premise
 

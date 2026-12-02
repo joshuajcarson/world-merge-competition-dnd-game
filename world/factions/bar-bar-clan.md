@@ -8,7 +8,7 @@ tags: [crowd-favorite, previous-cohort, undefeated, blood-bowl, session-8, bugbe
 created: 2026-10-22
 updated: 2026-12-01
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 scope: local
 disposition: hostile
