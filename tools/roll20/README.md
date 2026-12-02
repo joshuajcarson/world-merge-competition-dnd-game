@@ -179,3 +179,27 @@ Still open:
   images in the Art Library.
 - No token has been dragged onto a page yet. Check bar values on a freshly dropped
   token and Big Bar-Bar's 2x2 footprint.
+
+### Open Season (Session 12)
+
+Source: `encounters/open-season.md`. All of it is in the journal folder
+"Session 12 - Open Season". **Nothing has been played yet.**
+
+| Node | Page | Image | Creatures |
+|---|---|---|---|
+| G The Fountain Court | 22x15 grid | `maps/open-season__the-fountain-court.png` | Moonmaw + every coyote still loose |
+
+Nodes A-F have no image. Run them as theater of the mind, or reuse the Session 8 Sears
+page ("Act Two 0 - Sears Garage (pregame)") for Node E.
+
+| Character | Token | Notes |
+|---|---|---|
+| Aether Coyote | 2x2, cutout | Bite grapple is text. Static Skip is a Bonus Action. |
+| Moonmaw, Coyote Alpha | 3x3, cutout | Bite has the second damage die (1d6 force). Laughing Howl (Wis 13) and Moon Rattle (Con 13, 3d6 force, filed under Reactions) are Attack Saves. |
+
+Still open:
+
+- No token has been dragged onto the page yet. Check bar values and footprints on a
+  freshly dropped token.
+- Militia, Ironquill, Bettany Cole and Carol have no sheets; the encounter runs them as
+  narration (see Militia Help in its Combat Notes).
