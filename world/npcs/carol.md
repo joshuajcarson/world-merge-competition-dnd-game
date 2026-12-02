@@ -8,7 +8,7 @@ tags: [earth, goose, golden-egg, the-preening-grounds, misclick]
 created: 2026-09-24
 updated: 2026-09-30
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 species: "human, merge-transformed into a goose that lays golden eggs"
 role: "An Earth woman whose merge transformation went sideways at the character-select screen; furious about it, hiding from an orc tribe that wants her feathers and a fragment about to fall apart"

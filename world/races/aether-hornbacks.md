@@ -8,7 +8,7 @@ tags: [aether, megafauna, herd, dinosaur, grazer, charger, monster-race, session
 created: 2026-10-22
 updated: 2026-10-22
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: false
 origin_species: "Aether World dinosaur herd grazer"
 challenge_band: "CR 1/2-2, herd animals"

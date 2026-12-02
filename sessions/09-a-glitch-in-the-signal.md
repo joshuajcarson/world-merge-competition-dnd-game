@@ -11,7 +11,7 @@ tags: [pylons, blood-bowl, cult-of-the-swan, hush-concord, meridian-peak, act-tw
 created: 2026-11-05
 updated: 2026-11-05
 source: campaign-chronicle
-player_known: false
+player_known: true
 ---
 
 # Session 9 — A Glitch in the Signal

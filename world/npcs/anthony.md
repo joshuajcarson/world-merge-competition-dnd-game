@@ -8,7 +8,7 @@ tags: [faerun, orc, cult-of-the-swan, cultist, session-9]
 created: 2026-11-05
 updated: 2026-11-05
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 species: orc
 role: "A Cult of the Swan cultist who stood with Vainhusk at the Featherline Flats Pylon"

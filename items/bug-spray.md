@@ -13,7 +13,7 @@ charges: 1
 cursed: false
 created: 2026-09-03
 source: magic-item-forge
-player_known: false
+player_known: true
 ---
 
 # Bug Spray

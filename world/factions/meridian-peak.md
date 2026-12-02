@@ -8,7 +8,7 @@ tags: [earth, not-texas, colorado, bunker, wellness, eugenics, rival, blood-bowl
 created: 2026-08-28
 updated: 2026-09-03
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 scope: local
 disposition: hostile

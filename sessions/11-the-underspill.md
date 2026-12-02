@@ -11,7 +11,7 @@ tags: [agent, underspill, bar-bar-clan, gemified, underdark, escape]
 created: 2026-12-01
 updated: 2026-12-01
 source: campaign-chronicle
-player_known: false
+player_known: true
 ---
 
 # Session 11 — The Underspill

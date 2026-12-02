@@ -10,10 +10,16 @@ party_size: "4"
 created: 2026-09-24
 updated: 2026-09-30
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # The Golden Goose Chase
+
+## The Hook
+
+Half of Briarwood had the same dream: a golden goose, and a voice saying *you must find this goose.* The portal led somewhere other people were already hunting it.
+
+## DM Only
 
 **Confirmed in play (Session 7).** This ran as the base for
 [Session 7](../sessions/07-the-golden-goose.md), with the hook changed: a shared

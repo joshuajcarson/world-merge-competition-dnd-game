@@ -8,7 +8,7 @@ tags: [earth, faerun, grassland, river, dam, the-blue-wave, session-10]
 created: 2026-11-05
 updated: 2026-11-19
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 region: "West of the shed and its static zone, further from Meridian Peak, not yet mapped to anything else"
 settlement_type: wilderness

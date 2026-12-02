@@ -8,7 +8,7 @@ tags: [faerun, alternate-faerun, gnome, air, yan-c-bin, crowd-favorite, blood-bo
 created: 2026-10-07
 updated: 2026-11-05
 source: campaign-chronicle
-player_known: false
+player_known: true
 scope: regional
 disposition: hostile
 leader: obby-windlestraw

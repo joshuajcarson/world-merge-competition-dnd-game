@@ -8,7 +8,7 @@ tags: [aether, faerun, dust-bowl, pylon, blood-bowl, act-two, cult-of-the-swan, 
 created: 2026-11-05
 updated: 2026-11-05
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 region: "A Blood Bowl Act Two hex, north of Briarwood Mall, on the way toward Meridian Peak"
 settlement_type: wilderness

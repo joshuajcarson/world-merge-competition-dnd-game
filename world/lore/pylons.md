@@ -8,7 +8,7 @@ tags: [administration, blood-bowl, pylon, aether, session-8]
 created: 2026-10-22
 updated: 2026-11-05
 source: campaign-chronicle
-player_known: false
+player_known: true
 needs_detail: true
 ---
 

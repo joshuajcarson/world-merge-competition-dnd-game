@@ -8,7 +8,7 @@ tags: [faerun, underdark, faerzress, duergar, gemified, bar-bar-clan, the-blue-w
 created: 2026-11-19
 updated: 2026-12-01
 source: encounter-weaver
-player_known: false
+player_known: true
 needs_detail: true
 region: "Underdark beneath the Spillway Valley, reached when the Blue Wave tore a sinkhole in the valley floor"
 settlement_type: wilderness

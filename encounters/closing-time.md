@@ -10,10 +10,16 @@ party_size: "3-4"
 created: 2026-08-07
 updated: 2026-08-07
 source: encounter-weaver
-player_known: false
+player_known: true
 ---
 
 # Closing Time
+
+## The Hook
+
+Something came in through the skylight, uncomfortably close to a Hot Topic full of orphans. The mall's defenses were about to get their first real test.
+
+## DM Only
 
 ## Premise
 

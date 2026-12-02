@@ -8,7 +8,7 @@ tags: [aether, megafauna, pack-hunter, purple, monster-race]
 created: 2026-10-08
 updated: 2026-10-08
 source: campaign-chronicle
-player_known: false
+player_known: true
 origin_species: "Aether World predator"
 challenge_band: "CR 1/4-3, pack hunters"
 image: assets/images/races/aether-wolves.png

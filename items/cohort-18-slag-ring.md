@@ -13,7 +13,7 @@ charges: 3
 cursed: false
 created: 2026-08-01
 source: magic-item-forge
-player_known: false
+player_known: true
 ---
 
 # Cohort 18 Slag Ring

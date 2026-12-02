@@ -8,7 +8,7 @@ tags: [aether, sextonback, mascot, scavenger, blood-bowl]
 created: 2026-10-07
 updated: 2026-10-07
 source: campaign-chronicle
-player_known: false
+player_known: true
 species: "Sextonback"
 role: "A fully grown adult Sextonback; the Blood Bowl's unofficial mascot, \"the Cleanup Crew\""
 faction: null
@@ -27,7 +27,9 @@ and rings flat. Everyone who hears it comes to recognise that note.
 
 ## What the Party Knows
 
-Nothing yet. Expect them to hear it before they see it.
+Showed up in the parking lot in [Session 8](../../sessions/08-pylons-and-moonshine.md), sixty feet tall,
+alongside the Hush Concord gnomes going after Briarwood's Pylon. It ignored the party and ate the corpses,
+including the gnomes who didn't surrender in time.
 
 ## DM Only
 

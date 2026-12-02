@@ -8,7 +8,7 @@ tags: [bugbear, bar-bar-clan, crowd-favorite, encounter-mob, the-underspill]
 created: 2026-11-19
 updated: 2026-11-19
 source: campaign-chronicle
-player_known: false
+player_known: true
 image: assets/images/npcs/big-bar-bar.png
 ---
 
