@@ -15,7 +15,9 @@ README.md                      <- root
 │   └── races/     (listed in world/README.md)
 ├── sessions/README.md         <- session index
 │   └── NN-slug.md
-└── items/README.md            <- item index
+├── encounters/README.md       <- encounter index (encounter-weaver)
+│   └── slug.md
+└── items/README.md            <- item index (magic-item-forge)
     └── slug.md
 ```
 

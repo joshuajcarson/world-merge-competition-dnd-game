@@ -123,18 +123,8 @@ An NPC that belongs to one of these races still lives at `world/npcs/slug.md` un
 
 ## Monster/NPC Token Art
 
-When a race or NPC file needs an image-generator prompt for a token, add a
-**Token Prompt** entry under `## DM Only` — see
-`monster-art-style.md` for the campaign's locked default style
-(Glitch-Corrupted Render), the per-origin-world color palettes, and worked
-examples. Don't pre-generate this for every stub; add it once a table
-actually needs the token.
-
-If the user has Forge running locally (see `tools/image-gen/README.md`),
-offer to actually generate the portrait once the Token Prompt is written,
-rather than leaving it as a copy-paste block for them to run elsewhere —
-`python tools/image-gen/generate_npc_portrait.py <slug>` does the rest,
-including writing the `image` field above.
+Token Prompts go under `## DM Only`, only once a table needs the token — see
+`monster-art-style.md`.
 
 ---
 

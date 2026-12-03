@@ -11,20 +11,10 @@ before the first node's `###` subsection.
 
 ## The one rule that isn't optional: wrap it in `{% raw %}`
 
-This repo's site is a Jekyll build, which runs **Liquid templating over every
-page before Kramdown converts the markdown.** Liquid's own syntax for
-outputting a value is `{{ ... }}` — the exact same double-curly-brace
-sequence Mermaid uses for its hexagon node shape (`F{{"label"}}`). Left
-unguarded, Liquid reads that as its own template tag, silently evaluates it,
-and strips the braces and quotes out of the page before Mermaid ever sees the
-text. The result isn't a Mermaid syntax error you'd catch by reading the
-diagram — the diagram looks completely normal in the raw markdown file and in
-a plain preview. It only breaks on the actual built site, where it shows up
-as garbled node text or, in the browser, Mermaid's own parser choking on
-what's left and rendering the bomb-icon "Syntax error in text."
-
-The fix is mechanical and cheap: wrap the entire fenced block, fence markers
-included, in Liquid's raw tags:
+The Jekyll site runs Liquid before Markdown, and Liquid treats `{{ ... }}` —
+Mermaid's hexagon syntax (`F{{"label"}}`) — as its own tag, stripping braces and
+quotes. The diagram looks fine in the raw file and breaks only on the built site
+("Syntax error in text"). Wrap the entire fenced block, fence markers included:
 
 ````markdown
 {% raw %}
@@ -36,11 +26,8 @@ flowchart TD
 {% endraw %}
 ````
 
-Do this for every Mermaid block, every time, even if the specific diagram
-doesn't happen to use hexagon nodes this time — it costs nothing when it's
-not needed, and it's easy to forget to add later if a hexagon node gets
-introduced in a revision. Treat `{% raw %}...{% endraw %}` as part of the
-fence, not an optional wrapper.
+Do this for every Mermaid block, even without hexagons — a later revision may add
+one. Treat `{% raw %}...{% endraw %}` as part of the fence.
 
 ## Shape conventions
 
