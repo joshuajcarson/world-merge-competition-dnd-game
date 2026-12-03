@@ -78,13 +78,19 @@ table's actually about to need the map, the same discipline
 
 ## Generating from the prompt
 
-`tools/image-gen/generate_battlemap.py` prepends the LoRA's trigger words, appends
-`battlemap.extra_detail` from `tools/image-gen/config.yaml` (a generic "rich, varied,
-several distinct points of interest" line), and adds the LoRA tag. So a Battlemap
-Prompt should stay about **terrain and the node's specific hazards**; don't spend words
-asking for "interesting details" in each one. The negative prompt already rejects
-angled views, parchment, borders, legends and text. See `encounter-weaver/SKILL.md`
-step 9 for the batch-and-pick workflow.
+Follow `tools/image-gen/generation-loop.md` with `generate_battlemap.py`. The script
+prepends the LoRA's trigger words, appends `battlemap.extra_detail` from
+`tools/image-gen/config.yaml` (a generic "rich, varied, several distinct points of
+interest" line — edit it there, not per prompt), and adds the LoRA tag. So a Battlemap
+Prompt should stay about **terrain and the node's specific hazards**. The negative
+prompt already rejects angled views, parchment, borders, legends and text.
+
+- `--pick` upscales only the chosen map (4x-UltraSharp, no cropping, about 1528x1048)
+  and **embeds it in the encounter file** under that node's Battlemap Prompt as a
+  relative image link. Pass `--no-embed` to skip that. Don't hand-write the link.
+- The LoRA at 0.8 is the sweet spot: at 0.55 the model drifts into parchment world
+  maps with legends and borders; `--lora-weight 0.7` is workable if a map needs more
+  of the base model's own detail.
 
 ## Underground and indoor maps
 

@@ -97,23 +97,12 @@ known.
 
 ## Actually generating the image
 
-As of 2026-10-03, generation runs locally via Forge instead of
-copy-pasting into an external tool. See `tools/image-gen/README.md` for
-one-time setup, then:
+Follow `tools/image-gen/generation-loop.md` with `generate_npc_portrait.py <slug>`.
+Always a batch of four: plain SDXL follows a long prompt loosely (the first Gildrot
+batch matched the style and skin in every image but dropped the sack in all four).
 
-```
-python tools/image-gen/generate_npc_portrait.py <slug> --count 4   # candidates
-python tools/image-gen/generate_npc_portrait.py <slug> --pick <seed>   # keep one
-```
-
-Always generate a batch of four and let the DM choose — plain SDXL follows a long
-prompt loosely (the first Gildrot batch matched the glitch/polygon style and the
-mold-green skin in every image but dropped the sack in all four). See the workflow
-in `campaign-chronicle/SKILL.md` step 4a.
-
-This pulls the Token Prompt straight out of the file, generates a
-1024×1024 portrait, saves it to `assets/images/npcs/<slug>.png` (or
-`assets/images/races/<slug>.png`), and writes an `image:` field into that
-file's frontmatter pointing at it. The copy-paste-into-an-external-tool
-workflow described above still works if Forge isn't running — the prompt
-text itself doesn't change either way.
+`--pick` pulls the Token Prompt out of the file, copies the chosen 1024x1024 portrait
+(about 1-1.5 MB) to `assets/images/npcs/<slug>.png` (or `races/`) and writes `image:`
+into the file's frontmatter, bumping `updated`. The site renders `image:` at the top
+of the entry page, so no markdown embed is needed. If Forge isn't running, the Token
+Prompt still works copy-pasted into an external tool.
