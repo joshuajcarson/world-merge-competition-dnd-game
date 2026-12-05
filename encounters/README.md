@@ -22,6 +22,7 @@ the `encounter-weaver` skill.
 - [The Blue Wave](the-blue-wave.md) — the level 5 party heads west out of the shed's dead zone, gets a hidden per-player visit from Agent demanding back in, crosses a grassland valley, and fights a grudge-holding necromancer's zombie dinosaur herd before a distant dam explodes and sends a very blue wave down the valley.
 - [The Underspill](the-underspill.md) — the level 5 party wakes lost in the Underdark after the Blue Wave, picks its own path through flooding, poison gas, faerzress mazes, spores, and a collapsing bridge, and escapes gemified, duergar, and the undefeated Bar-Bar Clan back to the surface.
 - [Open Season](open-season.md) — Session 12: the Mall People spend Agent's Recall Privilege to pull the level 5 party home, where giant Aether Coyotes are hunting the mall's geese; a Wreckage track decides how much of Briarwood survives the night.
+- [The Holdout](the-holdout.md) — a rogue dungeon that never closed: the level 5 party crawls a chain of Moon Elf outposts run by The Usher, a broken stage-manager process, recruits hunted elf defectors, and works out how to finish a set no cohort has ever completed.
 
 ---
 
