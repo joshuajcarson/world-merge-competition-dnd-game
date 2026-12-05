@@ -447,32 +447,241 @@ Watch. Forever."*
 
 ## Endings
 
+**The level.** This dungeon grants **one level (to level 6)**, the old Act One dungeon payout. It's
+wired into the set itself, not handed out by Agent, so it pays out on **any ending that closes the
+set**: First Completion, Unplugged, or The Usher Comes Home. Agent can't withhold it, and hates
+that. Walk Away and On the Menu don't close the set, so no level yet.
+
 - **Ending: First Completion.** The Last Bell rings, and the counter on the door rolls from **0**
   to **1**. The Usher gets its finale and is, for one moment, happy: *"SEASON... FINALE."*
   Hostile talent fades to silver, the fae applaud and steal something on the way out, and the
   valley's dusk finally turns to dawn. Defectors in the party walk out with them: The Usher writes
   them a last line, *"talent released."* Agent can't resist the ratings (*"FIRST. COMPLETION.
-  IN. TWENTY-THREE. COHORTS."*) and pays out the old dungeon reward. **DM's call:** a level (the
-  Act One rate, and the first level not tied to a Holding), or a prize of your choice. The door
-  is gone next morning.
+  IN. TWENTY-THREE. COHORTS."*) and takes credit for the level as if it were Agent's to give.
+  **The party reaches level 6.** The door is gone next morning.
 - **Ending: Unplugged.** The console dies mid-sentence. The set goes dark: talent freezes, the
   fae scatter, and the door shuts behind the party as they leave. Defectors who are with the party
-  come out. The rest go dark with the set. Agent refuses to pay: *"That's not finishing, that's
-  unplugging."* No reward beyond whatever the party carried out, but the trap is gone for good.
+  come out. The rest go dark with the set. The set still pays out as it closes, **the party reaches
+  level 6**, and Agent sulks: *"That's not finishing, that's unplugging. Nobody tell the
+  audience."* The counter stays at 0 forever, and the trap is gone for good.
 - **Ending: The Usher Comes Home.** The party bargains. The Usher packs itself into a prop (a
   clapperboard, a stage microphone, a little brass placard) and comes back to Briarwood, where it
   wants an audience and a show. The set closes on its own, since no one is left to keep it open.
   Defectors come too. Now the mall has a second host, more broken than the first, and Agent hates
-  it. That's a long-running hook, and maybe a Holding-contest asset. Agent pays nothing and starts
-  muttering.
+  it. That's a long-running hook, and maybe a Holding-contest asset. The set pays out as it
+  closes: **the party reaches level 6**. Agent starts muttering and doesn't stop.
 - **Ending: Walk Away.** The party leaves (at the door, or partway through). The door stays open.
-  The Usher keeps fishing: refugees, militia, a goose. It's a ready hook to come back to.
+  The Usher keeps fishing: refugees, militia, a goose. It's a ready hook to come back to, and the
+  level is still waiting inside.
 - **Ending: On the Menu.** The party drops. Don't run it as a TPK. They wake in the Larder's
   shackles with Sorrel (or another would-be defector) quietly working the locks, and the kitchen
-  is getting ready for service. It's a prison break with a cooking timer.
+  is getting ready for service. It's a prison break with a cooking timer, and the level still waits
+  at the Last Bell.
 
 **Defector tally (any ending where they leave):** each surviving defector moves into Briarwood.
 Record them as NPCs after the session.
+
+## How It Plays: A Sample Run
+
+One possible run, beat by beat, using the party's own characters, to show how the pieces fit at
+the table. The rolls and choices are invented. Each beat ends with what changes if the table goes
+another way.
+
+### Beat 1 — The door (Node A, about 10 minutes)
+
+The morning after Open Season, [Jack](../world/people/jack-mercer.md) finds a door in a
+stockroom wall that was blank yesterday. Brass placard, two stickers, a quest card in a slot.
+Everyone at the table remembers what doors like this meant in Act One.
+
+- **DM:** Agent, from a ceiling speaker: *"That one's supposed to be* off*. Huh. HUH."* Then a
+  second voice, layered with old applause, from somewhere behind the door: *"WELCOME, contestants,
+  to the Moonfall Front! Your quest: FIND THE LOST SCOUTS! The crowd is ON ITS FEET!"*
+- **The party:** [Mitch](../world/people/mitch-saddlerash.md) asks Agent what the second voice
+  is. Agent doesn't know, and clearly hates not knowing. Jack reads the placard (**clue 1**:
+  *Completions: 0*). [Phil](../world/people/phil-bernard.md) reads the quest card twice and
+  rolls Investigation: 14. The wording has changed between reads (**clue 2**).
+- **The table now knows:** an old dungeon, never beaten, with something inside editing its own
+  quest. They go in.
+
+*If they refuse:* Ending: Walk Away. The door stays, and someone from the mall goes in alone
+next session.
+
+### Beat 2 — The Picket (Node B, about 35 minutes)
+
+A dusk valley, a gatehouse, a rope bridge over a dark ravine. *"Here come the RELIEF TROOPS for
+the Lost Scouts!"*
+
+- **The miscast:** Mitch plays along, saluting the gate and calling for the relief to be let
+  through. Deception 16. The gate opens. The party walks in among 8 Pickets, 3 Hunters, a
+  Lantern-Bearer, and a Netter, all of whom think they're friends.
+- **The defector spotted:** Phil notices one archer in the tower with her bow lowered, watching
+  them, nostrils flaring. Insight 9 beats DC 5. That's **Vashti**.
+- **Initiative:** the party acts first, from inside the wall. Phil and Jack go loud at the
+  gatehouse door. Sesug ("Geezus") stays near the moonwell.
+- **Round 1, count 20, mischief:** d12 = 6 (Thrown haunch), d6 = 5 (the elves). A boggle lobs a
+  roast leg across the yard and two Hunters fail their saves and chase it. The players laugh;
+  the fae have announced themselves.
+- **Round 2:** the moonwell bubbles, and 4 Pickets and 2 Hunters step out of the silver.
+  Vashti calls down from the tower: *"It's the well! Close the well!"* Jack shoulders a supply
+  cart into it: Athletics 18. The well chokes, and **the Round 3 wave never arrives**. That's the
+  lesson of the room: the waves stop when the well stops.
+- **Round 3:** with no elf within 30 feet, the surviving Pickets break and Shadow Hop away. The
+  last Hunter goes down.
+- **After:** Vashti climbs down slowly, hands open. *"You smell full. Where you're from, there's
+  enough."* Mitch talks to her (Persuasion 13) and she joins. That's **the first defector, so the
+  Hunger Bell fires right here** (see Beat 5; in this run the Bell comes early). In the gatehouse
+  the party finds clean bones and contestant tags from Cohorts 11 and 17 (**clue 3**). Phil says it
+  out loud: *"These are the scouts."*
+
+*If the Deception fails:* the gate stays shut, and the fight starts with arrows from the wall
+and the party on the bridge. Cutting the bridge ropes becomes the elves' best move, and the
+party's too. *If they attack Vashti first:* she fights, and the party gets no warning about
+spawn points for the rest of the run.
+
+### Beat 3 — The Larder (Node C, about 40 minutes)
+
+Woodsmoke, boiling cauldrons, hooks on a rail, shackled Shadow Fae along the wall, and a menu
+board. *"Tonight's SPECIALS! Folks, look at THESE cuts!"*
+
+- **The miscast:** the elves are sure the party is dinner. Mitch reads the menu board out loud:
+  each PC is listed with a "preparation." **Net, then hook, then cleaver.** The table now knows
+  the Butcher's whole plan before initiative, and they spread out to stay out of the Netters'
+  range. The ration ledger beside the board (**clue 4**) shows the moonwell yield falling to zero
+  since "season close," then *Contestant intake: as available.*
+- **The defector spotted:** the cook keeps stirring and won't look up. That's **Sorrel**. The
+  Bell has already rung, so the Usher's Hunters will go for him the moment he moves.
+- **Round 1:** 1 Butcher, 4 Hunters, 6 Pickets. Jack tips a cauldron (Athletics 12): a 15-foot
+  cone of broth, and three Pickets drop at once.
+- **Round 2:** 2 Netters and 4 Pickets come out of the pantry well. A net catches Phil
+  (exactly as the menu promised), and the Butcher moves in to Tenderize. Sesug frees him from the
+  side. Meanwhile Mitch rings the dinner bell over the pass, and two Hunters who fail their saves
+  turn toward him instead of Phil.
+- **Round 2, count 20, mischief:** Mitch bribes the fae with a joke (Performance 15) and picks
+  the elves. d12 = 7 (Wrong faces): the Butcher looks like a contestant to his own side for a
+  round. A Netter fails its save and throws its net at him.
+- **Round 3:** 4 Hunters come through the back door and **go straight for Sorrel**, because of
+  the Bell. Vashti and Phil stand over him. Sorrel feeds Phil a hunk of bread mid-fight
+  (2d4 + 2 HP).
+- **Round 4:** a second Butcher steps out of the pantry well, because nobody capped it. Jack rides
+  the meat-hook rail across the hall (Acrobatics 9, over DC 5), lands by the pantry, and shoves a
+  Hunter into the smokehouse on the way. The party finishes the Butchers with the second one
+  coughing in the smoke.
+- **After:** Sorrel joins without needing to be asked twice. The party frees the shackled Shadow
+  Fae, who vanish into the dark with a couple of the party's coins.
+
+*If a defector had died here:* that elf steps out of the Tower's Round 4 wave, hostile, not
+recognizing anyone. That's the moment that makes the table care about protecting them.
+
+### Beat 4 — The Drill Yard (Node D, about 25 minutes)
+
+A yard of straw dummies, two dozen elves drilling, and a score tower with "takedowns" by season.
+*"Ladies and gentlemen... the CHAMPIONS OF COHORT NINE!"* Every elf in the yard freezes.
+
+- **The miscast:** talent is built to lose to champions, so the elves are nervous, not hungry.
+  The Usher stages an exhibition bout on the spot.
+- **The bout:** sparring pass, Phil, Athletics 17 (win). Show of skill, Jack hits a dummy for
+  AC 15 with a two-handed swing that sends it over the wall (win). Crowd moment, Mitch does the
+  Mr. Mime, Jr. routine as a war cry, Performance 11 (win). Three for three, with style.
+- **The recruits:** **Pell Ninthmoon** walks over: *"I've been killed by contestants three hundred
+  and twelve times. Fair fights, mostly. That was the first one I* liked*."* Then **Ilvara
+  Moonhook**, the sergeant who stopped eating, drops her cleaver at Phil's feet.
+- **The clues:** a driller explains, with no self-pity at all, that they were made to be fun to
+  beat and come back empty every time they die (**clue 5**). Jack pulls the callsheet off the
+  score tower (**clue 6**). The rules written out, ending *Resolution: ensure no completion.*
+- **The table works it out:** the quest is bait, the voice can't let anyone finish, and finishing
+  is what ends it. Now the party is hunting the way to *finish*.
+
+*If they lose the bout:* the yard remembers it's hungry, and the yard fight starts (6 Hunters, 2
+Netters, 4 Pickets), with toppling the score tower as the big terrain move. Pell and Ilvara don't
+join, so the clue comes from a dying driller instead.
+
+### Beat 5 — The Hunger Bell (hard trigger)
+
+In this run it already fired at the end of Beat 2, when Vashti joined. Here's how it plays:
+
+- **DM:** every dinner bell in the valley rings at once. The Usher drops the applause track:
+  *"Talent may NOT fraternize with contestants. Rule Nine. Rule Nine. RULE NINE."* Agent, thrilled:
+  *"Oh, it's* mad*. Folks, it's MAD."*
+- **What changes:** tell the table plainly that waves now target the defectors first, and that a
+  defector who dies comes back in the next wave, hostile and wiped. Vashti says it herself: *"If
+  I go down, I come back hungry. Don't let me come back hungry."*
+- **Give them a beat:** they rest for a moment in the gatehouse, and the Larder becomes the first
+  fight where protecting someone matters.
+
+*If no one defects before the Drill Yard:* the Bell rings as the party leaves the yard. Pell and
+Ilvara (if recruited there) become the first targets.
+
+### Beat 6 — The Moon Tower (Node E, about 35 minutes)
+
+A stone tower with a spiral ramp, a lift, and a giant mirror on top. Past it, a lit window over a
+dais. Vashti points: *"That's where the voice lives."* *"The VISITING TEAM storms the tower! Win
+condition: LIGHT THE BEACON!"*
+
+- **The miscast:** the Usher has just told the party how to win the room. Phil notices.
+- **Round 1:** 6 Pickets, 2 Lantern-Bearers, 4 Hunters in formation on the ramp. The
+  Lantern-Bearers drop magical darkness over the stairs. Jack cuts the lift rope with an elf on
+  it, then rides the counterweight himself while Phil and Ilvara hold the ramp.
+- **Round 2:** 2 Netters and 2 Hunters from the base well. Both Hunters shoot at Vashti (Bell
+  rules). Sorrel drags her behind the parapet.
+- **Round 2, count 20, mischief:** no bribe this time. d12 = 10 (Gravity hiccup), d6 = 2 (the
+  party). Mitch and Pell float 10 feet up and come down prone. The fae are not on anyone's side.
+- **Round 3:** a Butcher and 4 Pickets come up the ramp. Jack reaches the top and lights the
+  moon-lens (Tinker's Tools 15). The light floods the dais below. The Last Bell's bronze plate is
+  readable from up here (**clue 7**): *The Front holds until a company rings the Last Bell.* The
+  tower's well gutters out, and **the Round 4 and 5 waves never come.**
+- **Round 4:** Jack swings the lens down the ramp (a 60-foot line of radiant light). The Butcher
+  and the last Pickets break.
+- **After:** the party has every clue, every defector alive, and a straight view of the throne.
+
+*If they take the service stair instead:* no tower fight, but every one of these waves shows up
+at the Booth, and they reach the throne without having read the bell plate (Vashti or the callsheet
+still points them at the throne).
+
+### Beat 7 — The Booth and the Moon Throne (Node F, about 40 minutes)
+
+Spotlights, a throne, the Last Bell hanging over it, and the Booth behind glass above. Two
+moonwells. The Head Chef with a carving knife, 4 Hunters and 4 Pickets. The Usher, very quietly:
+*"...Oh. You're* the audience*. You came. Please. Stay. Watch. Forever."*
+
+- **The choice, out loud:** the table now has three ways to end this, and the DM should let them
+  argue about it: ring the bell, kill the console, or bargain with the lonely thing in the booth.
+  (All three close the set and give them the level.)
+- **In this run, they ring the bell.** Phil on the rope. Ilvara and Jack in front of him. Mitch
+  and Sesug on the wells. The Head Chef stays on the dais (Front of House).
+- **Round 1:** Phil's first pull, Athletics 14 (1 of 3). The Chef's Moonlit Lance hits Phil and
+  Ilvara. Plate Up gives the Chef temp HP when a Picket drops.
+- **Round 2:** 4 Hunters from the wells, two of them at Ilvara (Bell rules). Mitch applauds the
+  Booth, standing ovation, Performance 16. The Usher, overwhelmed: *"They... LIKE it,"* and holds
+  the **Round 3 wave**. Phil pulls again: 8. Miss.
+- **Round 2, count 20, mischief:** Sesug bribes with a shiny thing (a mall-store keychain, given
+  up for good) and picks the elves. d12 = 3 (Pocket pick): a pixie steals the Chef's carving
+  knife and drops it 30 feet away.
+- **Round 3:** no wave (held). Mitch caps one moonwell (Arcana 12). Phil pulls: 15 (2 of 3).
+- **Round 4:** a Butcher and 2 Hunters from the remaining well, **halved** to the Butcher and 1
+  Hunter because the other well is capped. The Butcher goes for Phil on the rope. Jack swings a
+  spotlight into the Butcher's eyes (blinded). Phil's third pull: 19.
+- **The bell rings.**
+
+*If they go for the console:* someone climbs into the Booth and the Usher begs them, by name,
+using old contestants' names, to stop. *If they bargain:* the applause beats become the
+negotiation, and the Usher asks only for an audience and a show.
+
+### Beat 8 — The ending (about 10 minutes)
+
+**First Completion.** The counter on the door, visible from here somehow, rolls from 0 to 1. The
+Usher, happy for exactly one breath: *"SEASON... FINALE."* The hostile talent fades to silver.
+The fae applaud, and one of them steals Phil's badge on the way out. The dusk turns to dawn for
+the first time since Cohort 6. The Usher's last line: *"Talent released."* Vashti, Sorrel, Pell,
+and Ilvara are still standing there, solid, blinking at the sunrise.
+
+Agent, over every speaker in Briarwood: *"FIRST. COMPLETION. IN. TWENTY-THREE. COHORTS."* Then,
+smoothly taking credit: *"You're welcome."*
+
+**The party reaches level 6.** Four Moon Elves move into Briarwood Mall, and the ratkin stop
+talking when they walk past. Ironquill wants a word with Ilvara.
+
+**Run length:** about 3 hours 15 minutes, as played here. To fit a shorter session, run the Drill
+Yard as a five-minute scene or send the party up the service stair.
 
 ## Complication Bank
 
