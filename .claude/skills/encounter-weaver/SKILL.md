@@ -66,12 +66,16 @@ Then add a line to the **Entries** list in `encounters/README.md` so it's reacha
 Once the combat nodes are statted, run the `encounter-sim` skill on the draft: write
 `tools/sim/encounters/<slug>.yaml`, run 1,000 sessions against the party's current stats, and
 tune until no fight is flagged as too hard on its own (fresh win under 90%) and the whole
-chain isn't a likely TPK. Put the final numbers in the report.
+chain isn't a likely TPK. Then write the **tuning dials** into each combat node with
+`tools/sim/dials.py --write` (encounter-sim step 5): the DM's per-fight table of which foe counts
+to change mid-session. Put the final numbers in the report.
 
 XP budgets alone aren't enough for this campaign's fights. The 2024 DMG budgets have no
 multiplier for big groups, so swarm-and-wave fights read as Low or Moderate when they're
 deadly. The Holdout's Larder was budgeted as Moderate, and a rested party won it only about 70%
-of the time (`tools/sim/reports/the-holdout.md`). Skip this step only if the encounter has no
+of the time. Most of the danger came from the opening group of Moon Elf Hunters, and removing
+two of them per fight took a full clear from 9% to 41%. Watch for big ranged groups that act in
+round 1. Skip this step only if the encounter has no
 combat, or if the statblocks aren't in `tools/roll20/npcs/` yet. If you skip it, say so in the
 report.
 

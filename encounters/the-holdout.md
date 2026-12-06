@@ -299,10 +299,23 @@ The Usher: *"Here come the RELIEF TROOPS for the Lost Scouts!"*
 - **Moonwell:** each wave steps out of it. Capping it (DC 10 Athletics to tip a supply cart in,
   DC 10 Arcana to disrupt it, or a prank) **cancels every wave that hasn't arrived yet.**
 
-**Composition (Low, 1,500 XP total):**
-- *Start:* 8 Shadow Fae Pickets, 3 Moon Elf Hunters, 1 Lantern-Bearer, 1 Netter.
+**Composition (Low, 1,300 XP total):**
+- *Start:* 8 Shadow Fae Pickets, 1 Moon Elf Hunter, 1 Lantern-Bearer, 1 Netter.
 - *Round 2 (moonwell):* 4 Pickets, 2 Hunters.
 - *Round 3 (moonwell):* 4 Pickets, 1 Netter, 1 Lantern-Bearer.
+
+<!-- sim-dials:B -->
+**Tuning dials** (simulator, 300 fights per setting). Win % with the party **rested / worn** (arriving at half HP, slots and resources); bold is the count as written. Gaps under 5 points are noise.
+
+| Dial | Fewer ← count: rested / worn → More |
+|---|---|
+| Start: Moon Elf Netter | 0: 100 / 98 · **1: 100 / 94** · 2: 99 / 82 · 3: 98 / 65 |
+| Start: Moon Elf Hunter | 0: 100 / 98 · **1: 99 / 96** · 2: 100 / 87 · 3: 99 / 71 |
+| Start: Shadow Fae Lantern-Bearer | 0: 100 / 97 · **1: 100 / 93** · 2: 100 / 89 · 3: 100 / 76 |
+| Round 2 (moonwell): Moon Elf Hunter | 0: 100 / 99 · 1: 100 / 99 · **2: 100 / 92** · 3: 100 / 88 · 4: 99 / 82 |
+
+Turn a dial down when the party arrives hurt or round 1 goes badly, up when they're cruising. Waves that haven't arrived are the easiest to change unseen.
+<!-- /sim-dials -->
 
 This is the warm-up: the party learns that waves keep coming until the well is capped.
 
@@ -340,11 +353,24 @@ look at THESE cuts."*
   away from someone.
 - **Pantry moonwell:** works like Node B's.
 
-**Composition (Moderate, 2,850 XP total):**
-- *Start:* 1 Moon Elf Butcher, 4 Hunters, 6 Pickets.
+**Composition (Moderate, 2,650 XP total):**
+- *Start:* 1 Moon Elf Butcher, 2 Hunters, 6 Pickets.
 - *Round 2 (pantry moonwell):* 2 Netters, 4 Pickets.
 - *Round 3 (back door):* 4 Hunters. After the Bell, they go for Sorrel.
 - *Round 4 (moonwell):* 1 Butcher.
+
+<!-- sim-dials:C -->
+**Tuning dials** (simulator, 300 fights per setting). Win % with the party **rested / worn** (arriving at half HP, slots and resources); bold is the count as written. Gaps under 5 points are noise.
+
+| Dial | Fewer ← count: rested / worn → More |
+|---|---|
+| Start: Moon Elf Butcher | 0: 100 / 96 · **1: 99 / 63** · 2: 86 / 40 · 3: 60 / 11 |
+| Start: Moon Elf Hunter | 0: 100 / 89 · 1: 100 / 81 · **2: 98 / 69** · 3: 95 / 54 · 4: 91 / 37 |
+| Round 2 (moonwell): Moon Elf Netter | 0: 100 / 92 · 1: 100 / 85 · **2: 99 / 62** · 3: 98 / 57 · 4: 91 / 53 |
+| Round 3 (back-door): Moon Elf Hunter | 2: 100 / 84 · 3: 100 / 81 · **4: 99 / 67** · 5: 97 / 61 · 6: 95 / 51 |
+
+Turn a dial down when the party arrives hurt or round 1 goes badly, up when they're cruising. Waves that haven't arrived are the easiest to change unseen.
+<!-- /sim-dials -->
 
 **Exit:** → **Node D**. If the whole party drops, go to **Ending: On the Menu**.
 
@@ -370,9 +396,20 @@ This is mostly a social node and the session's big recruitment beat.
   beat. Every time we die it puts us back, empty."*
 - *Read the callsheet.* Clue 6. The party should now understand that **finishing the set ends
   The Usher**.
-- *Fight.* Only if the party starts it or loses the bout badly: 6 Hunters, 2 Netters, 4 Pickets
-  (1,100 XP), plus the score tower. Toppling it takes DC 15 Athletics: 3d6 bludgeoning in a 20-ft
+- *Fight.* Only if the party starts it or loses the bout badly: 4 Hunters, 2 Netters, 4 Pickets
+  (900 XP), plus the score tower. Toppling it takes DC 15 Athletics: 3d6 bludgeoning in a 20-ft
   line, Dex DC 12 for half.
+
+<!-- sim-dials:D -->
+**Tuning dials** (simulator, 300 fights per setting). Win % with the party **rested / worn** (arriving at half HP, slots and resources); bold is the count as written. Gaps under 5 points are noise.
+
+| Dial | Fewer ← count: rested / worn → More |
+|---|---|
+| Start: Moon Elf Netter | 0: 100 / 100 · 1: 100 / 100 · **2: 100 / 100** · 3: 100 / 99 · 4: 100 / 94 |
+| Start: Moon Elf Hunter | 2: 100 / 100 · 3: 100 / 100 · **4: 100 / 100** · 5: 100 / 98 · 6: 100 / 95 |
+
+Turn a dial down when the party arrives hurt or round 1 goes badly, up when they're cruising. Waves that haven't arrived are the easiest to change unseen.
+<!-- /sim-dials -->
 
 **Exit:** leaving the yard fires **The Hunger Bell** if it hasn't already rung → **Node E**.
 
@@ -404,6 +441,10 @@ epic fantasy concept art matte painting, rich painterly brushwork, dramatic mood
 
 ### Node E — The Moon Tower
 
+**Commercial break (before the tower):** the Usher cuts to a sponsor segment it can't skip, and
+the valley freezes mid-applause for an hour. The party gets a **full short rest** in the shadow of
+the tower. Always give it: the sim shows the tower and the Booth are far too much without it.
+
 **Situation:** A tall stone signal tower with a spiral ramp, a counterweight lift, crumbling
 parapets, and a giant moon-lens mirror on top. Beyond it, the Moon Throne's dais, and above that a
 lit window: the Booth (Vashti points it out, if she's with the party). The Usher: *"The VISITING
@@ -426,12 +467,25 @@ TEAM storms the tower! Win condition: LIGHT THE BEACON!"*
 - **Crumbling parapets:** shove an enemy off (contested Athletics) for a 20–40 ft fall.
 - **Tower moonwell** at the base: works like Node B's.
 
-**Composition (High, 3,650 XP total):**
-- *Start:* 6 Pickets, 2 Lantern-Bearers, 4 Hunters.
+**Composition (High, 3,450 XP total):**
+- *Start:* 6 Pickets, 2 Lantern-Bearers, 2 Hunters.
 - *Round 2:* 2 Netters, 2 Hunters.
 - *Round 3:* 1 Butcher, 4 Pickets.
 - *Round 4:* 4 Hunters, 2 Netters. Any wiped defectors come back in this wave.
 - *Round 5:* 1 Butcher.
+
+<!-- sim-dials:E -->
+**Tuning dials** (simulator, 300 fights per setting). Win % with the party **rested / worn** (arriving at half HP, slots and resources); bold is the count as written. Gaps under 5 points are noise.
+
+| Dial | Fewer ← count: rested / worn → More |
+|---|---|
+| Start: Moon Elf Hunter | 0: 100 / 89 · 1: 99 / 74 · **2: 95 / 64** · 3: 85 / 55 · 4: 76 / 42 |
+| Round 2 (moonwell): Moon Elf Hunter | 0: 99 / 79 · 1: 98 / 70 · **2: 94 / 62** · 3: 88 / 58 · 4: 81 / 49 |
+| Start: Shadow Fae Lantern-Bearer | 0: 99 / 73 · 1: 98 / 64 · **2: 93 / 63** · 3: 87 / 53 · 4: 79 / 47 |
+| Round 2 (moonwell): Moon Elf Netter | 0: 100 / 74 · 1: 98 / 71 · **2: 95 / 62** · 3: 85 / 57 · 4: 78 / 51 |
+
+Turn a dial down when the party arrives hurt or round 1 goes badly, up when they're cruising. Waves that haven't arrived are the easiest to change unseen.
+<!-- /sim-dials -->
 
 **Exit:** → **Node F**. A retreat → **Ending: Walk Away**.
 
@@ -468,13 +522,26 @@ Watch. Forever."*
   Dex DC 13 for half).
 - **Two moonwells:** each one capped halves every wave after it.
 
-**Composition (Moderate to High, 3,400 XP through Round 4, plus 100 XP per round after that):**
-- *Start:* the Head Chef, 4 Hunters, 4 Pickets.
+**Composition (Moderate to High, 3,200 XP through Round 4, plus 100 XP per round after that):**
+- *Start:* the Head Chef, 2 Hunters, 4 Pickets.
 - *Round 2:* 4 Hunters.
 - *Round 3:* 2 Netters, 4 Pickets.
 - *Round 4:* 1 Butcher, 2 Hunters.
 - *Round 5 onward:* 4 Pickets per round, until the fight ends.
 - Any Node E waves skipped by the service stair join from Round 2.
+
+<!-- sim-dials:F -->
+**Tuning dials** (simulator, 300 fights per setting). Win % with the party **rested / worn** (arriving at half HP, slots and resources); bold is the count as written. Gaps under 5 points are noise.
+
+| Dial | Fewer ← count: rested / worn → More |
+|---|---|
+| Start: Moon Elf Hunter | 0: 84 / 70 · 1: 86 / 63 · **2: 83 / 48** · 3: 84 / 28 · 4: 73 / 26 |
+| Round 2 (left-well): Moon Elf Hunter | 2: 89 / 60 · 3: 86 / 54 · **4: 84 / 44** · 5: 75 / 34 · 6: 80 / 25 |
+| Start: Shadow Fae Picket | 2: 87 / 57 · 3: 87 / 55 · **4: 85 / 46** · 5: 81 / 40 · 6: 79 / 35 |
+| Round 4 (left-well): Moon Elf Hunter | 0: 83 / 56 · 1: 85 / 50 · **2: 84 / 50** · 3: 83 / 45 · 4: 81 / 40 |
+
+Turn a dial down when the party arrives hurt or round 1 goes badly, up when they're cruising. Waves that haven't arrived are the easiest to change unseen.
+<!-- /sim-dials -->
 
 **Battlemap.** Drawn in Roll20 with its drawing tools (33x23 squares), page "The Holdout - Node F: The Booth (drawn)". GM-layer labels mark each hazard. Redraw with `tools/roll20/drawn/the-holdout__node-f.js`.
 
@@ -554,14 +621,14 @@ A dusk valley, a gatehouse, a rope bridge over a dark ravine. *"Here come the RE
 the Lost Scouts!"*
 
 - **The miscast:** Mitch plays along, saluting the gate and calling for the relief to be let
-  through. Deception 16. The gate opens. The party walks in among 8 Pickets, 3 Hunters, a
+  through. Deception 16. The gate opens. The party walks in among 8 Pickets, a Hunter, a
   Lantern-Bearer, and a Netter, all of whom think they're friends.
 - **The defector spotted:** Phil notices one archer in the tower with her bow lowered, watching
   them, nostrils flaring. Insight 9 beats DC 5. That's **Vashti**.
 - **Initiative:** the party acts first, from inside the wall. Phil and Jack go loud at the
   gatehouse door. Sesug ("Geezus") stays near the moonwell.
 - **Round 1, count 20, mischief:** d12 = 6 (Thrown haunch), d6 = 5 (the elves). A boggle lobs a
-  roast leg across the yard and two Hunters fail their saves and chase it. The players laugh;
+  roast leg across the yard and the Hunter fails its save and chases it. The players laugh;
   the fae have announced themselves.
 - **Round 2:** the moonwell bubbles, and 4 Pickets and 2 Hunters step out of the silver.
   Vashti calls down from the tower: *"It's the well! Close the well!"* Jack shoulders a supply
@@ -592,7 +659,7 @@ board. *"Tonight's SPECIALS! Folks, look at THESE cuts!"*
   since "season close," then *Contestant intake: as available.*
 - **The defector spotted:** the cook keeps stirring and won't look up. That's **Sorrel**. The
   Bell has already rung, so the Usher's Hunters will go for him the moment he moves.
-- **Round 1:** 1 Butcher, 4 Hunters, 6 Pickets. Jack tips a cauldron (Athletics 12): a 15-foot
+- **Round 1:** 1 Butcher, 2 Hunters, 6 Pickets. Jack tips a cauldron (Athletics 12): a 15-foot
   cone of broth, and three Pickets drop at once.
 - **Round 2:** 2 Netters and 4 Pickets come out of the pantry well. A net catches Phil
   (exactly as the menu promised), and the Butcher moves in to Tenderize. Sesug frees him from the
@@ -633,7 +700,7 @@ A yard of straw dummies, two dozen elves drilling, and a score tower with "taked
 - **The table works it out:** the quest is bait, the voice can't let anyone finish, and finishing
   is what ends it. Now the party is hunting the way to *finish*.
 
-*If they lose the bout:* the yard remembers it's hungry, and the yard fight starts (6 Hunters, 2
+*If they lose the bout:* the yard remembers it's hungry, and the yard fight starts (4 Hunters, 2
 Netters, 4 Pickets), with toppling the score tower as the big terrain move. Pell and Ilvara don't
 join, so the clue comes from a dying driller instead.
 
@@ -655,12 +722,15 @@ Ilvara (if recruited there) become the first targets.
 
 ### Beat 6 — The Moon Tower (Node E, about 35 minutes)
 
+*Before it:* the Usher's sponsor break. Everything freezes for an hour; the party takes a short
+rest (hit dice, Focus, Bardic Inspiration back).
+
 A stone tower with a spiral ramp, a lift, and a giant mirror on top. Past it, a lit window over a
 dais. Vashti points: *"That's where the voice lives."* *"The VISITING TEAM storms the tower! Win
 condition: LIGHT THE BEACON!"*
 
 - **The miscast:** the Usher has just told the party how to win the room. Phil notices.
-- **Round 1:** 6 Pickets, 2 Lantern-Bearers, 4 Hunters in formation on the ramp. The
+- **Round 1:** 6 Pickets, 2 Lantern-Bearers, 2 Hunters in formation on the ramp. The
   Lantern-Bearers drop magical darkness over the stairs. Jack cuts the lift rope with an elf on
   it, then rides the counterweight himself while Phil and Ilvara hold the ramp.
 - **Round 2:** 2 Netters and 2 Hunters from the base well. Both Hunters shoot at Vashti (Bell
@@ -682,7 +752,7 @@ still points them at the throne).
 ### Beat 7 — The Booth and the Moon Throne (Node F, about 40 minutes)
 
 Spotlights, a throne, the Last Bell hanging over it, and the Booth behind glass above. Two
-moonwells. The Head Chef with a carving knife, 4 Hunters and 4 Pickets. The Usher, very quietly:
+moonwells. The Head Chef with a carving knife, 2 Hunters and 4 Pickets. The Usher, very quietly:
 *"...Oh. You're* the audience*. You came. Please. Stay. Watch. Forever."*
 
 - **The choice, out loud:** the table now has three ways to end this, and the DM should let them

@@ -13,6 +13,9 @@ look?" rather than as "this is what will happen".
 | `sim.py` | The simulator and its report |
 | `encounters/<slug>.yaml` | One spec per encounter: its fights, waves, levers and allies |
 | `reports/<slug>.md` | The last report for each spec |
+| `compare.py` | Runs a spec and named variants of it (fewer Hunters, a sure rest...) and prints one comparison table |
+| `dials.py` | Works out each fight's tuning dials (foe counts a DM can change mid-session) and writes them into the encounter file |
+| `reports/<slug>-dials.md` | The last dial tables for each spec |
 | `test_sim.py` | Self-check. Its `SHEET` table holds each PC's HP and AC as the sheet shows them |
 
 Needs PyYAML (already installed with the image tools). Run everything from the repo root.
@@ -93,6 +96,45 @@ tell "this fight is too hard" from "the fights before it wore them down". The fl
 - **swingy**: the 10th–90th percentile spread of HP lost is over 45 points.
 - **drags**: the fight hits 15 rounds.
 - **boss is too easy**: dead within 2 of its turns in 40%+ of fights, or deals under 12% of the party's HP.
+
+## 4. Try fixes side by side
+
+Write the candidate changes as named variants (a scratch file is fine) and run them all with one
+seed, so the only difference is the change:
+
+```
+python tools/sim/compare.py tools/sim/encounters/the-holdout.yaml variants.yaml -n 1000
+```
+
+```yaml
+- name: 2 fewer opening Hunters
+  edits:
+    - {fight: "*", wave: start, foe: moon-elf-hunter, add: -2}
+- name: Sure rest before the Tower
+  edits:
+    - {fight: E, set: {rest_chance: 1.0}}
+```
+
+`fight` is an id, a list of ids or `"*"`. `wave` is `start`, `reinforcements`, `all` or a round
+number. `add` changes a count, `to` sets it (0 removes the group). `set` sets keys on the fight.
+The table gives full clear, TPK, and each fight's session win and fresh win per variant. Small
+changes to the opening group usually beat bigger changes to reinforcements: the opening group acts
+before the party's area spells and levers shape the fight.
+
+## 5. Tuning dials for the table
+
+Once the encounter is final, give the DM a way to adjust it live:
+
+```
+python tools/sim/dials.py tools/sim/encounters/the-holdout.yaml --out tools/sim/reports/the-holdout-dials.md --write
+```
+
+Every foe group in every wave (not the boss) is a dial. Each is tried at its written count and
+two either side, with the fight played alone 300 times with the party rested and 300 times with
+it worn (half HP, slots and resources). The four dials that move the worn win rate most go into
+a table under the node's Composition, between `<!-- sim-dials:ID -->` markers, so re-running
+replaces it. A fight finds its node by `node:` in the spec, or a heading `### Node <id> `. Takes
+about a minute per fight. Gaps under 5 points are noise.
 
 ## How the party plays (competent, not optimal)
 
