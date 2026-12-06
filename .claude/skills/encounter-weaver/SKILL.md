@@ -61,7 +61,21 @@ Save to `encounters/<slug>.md`. Frontmatter follows the shared core contract (se
 
 Then add a line to the **Entries** list in `encounters/README.md` so it's reachable from the repo root (`README.md` → `encounters/README.md`).
 
-### 9. Battlemap art (optional)
+### 9. Simulate the fights
+
+Once the combat nodes are statted, run the `encounter-sim` skill on the draft: write
+`tools/sim/encounters/<slug>.yaml`, run 1,000 sessions against the party's current stats, and
+tune until no fight is flagged as too hard on its own (fresh win under 90%) and the whole
+chain isn't a likely TPK. Put the final numbers in the report.
+
+XP budgets alone aren't enough for this campaign's fights. The 2024 DMG budgets have no
+multiplier for big groups, so swarm-and-wave fights read as Low or Moderate when they're
+deadly. The Holdout's Larder was budgeted as Moderate, and a rested party won it only about 70%
+of the time (`tools/sim/reports/the-holdout.md`). Skip this step only if the encounter has no
+combat, or if the statblocks aren't in `tools/roll20/npcs/` yet. If you skip it, say so in the
+report.
+
+### 10. Battlemap art (optional)
 
 Only if the user wants a map for a specific node — not by default for every node.
 
@@ -74,9 +88,9 @@ Only if the user wants a map for a specific node — not by default for every no
   `tools/image-gen/generate_battlemap.py`) only if the DM asks for a painted map.
 - The node's creatures go into Roll20 with the `roll20-npc-loader` skill.
 
-### 10. Report
+### 11. Report
 
-Show the node graph in your response (a compact outline is enough — the file has the full detail), state the escalation trigger(s) clearly, and confirm the path you traced to make it reachable from the repo index. If you blocked on party tier for the combat nodes, say what you built without it and what's still pending.
+Show the node graph in your response (a compact outline is enough — the file has the full detail), state the escalation trigger(s) clearly, and confirm the path you traced to make it reachable from the repo index. If you blocked on party tier for the combat nodes, say what you built without it and what's still pending. Give the simulator's headline numbers for each fight (fresh win, chain win, any flags) and what you changed because of them.
 
 ## Guardrails
 

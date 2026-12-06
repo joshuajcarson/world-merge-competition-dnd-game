@@ -14,7 +14,8 @@ The game uses the **"D&D Fifth Edition (5E & 5.5E)"** character sheet.
 | `tokens/` | Transparent 512x512 token PNGs cut from the portraits. | `build_tokens.py` |
 | `npcs/` | One statblock per creature as JSON. Use it as a reference when entering a sheet. | `build_npcs.py` |
 | `import_npc.js` | Browser-console importer: one `npcs/*.json` becomes a finished sheet on this game's 5.5 sheet. | written by hand |
-| `serve.py` | Serves this folder to the Roll20 page on localhost:8765. | written by hand |
+| `serve.py` | Serves this folder to the Roll20 page on localhost:8765. Also accepts `POST /pcs/<slug>.json` from `export_pcs.js`. | written by hand |
+| `export_pcs.js` | Browser-console exporter: dumps each PC's sheet to `pcs/` (gitignored) for the encounter simulator. See `tools/sim/README.md`. | written by hand |
 
 Run the scripts from the repo root. They need Pillow (`build_maps.py`) and
 `opencv-python-headless` + `numpy` (`build_tokens.py`). `build_npcs.py` uses only the

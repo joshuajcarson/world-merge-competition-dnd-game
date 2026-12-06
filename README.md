@@ -24,6 +24,7 @@ The player-facing site: <https://joshuajcarson.github.io/world-merge-competition
 | `assets/images/` | Portraits (`npcs/`, `races/`) and encounter maps (`encounters/<slug>/`), referenced from the notes. |
 | `index.md`, `404.html`, `_config.yml`, `_layouts/`, `_includes/`, `assets/css/`, `assets/js/` | The Jekyll site published by GitHub Pages from `main`. |
 | `tools/image-gen/` | Local Stable Diffusion (Forge) scripts that generate the portraits and battlemaps. See its [README](tools/image-gen/README.md). |
+| `tools/sim/` | Encounter simulator: plays an encounter's fights 1,000+ times against the PCs' current Roll20 stats and flags what's too hard or too easy. See its [README](tools/sim/README.md). |
 | `tools/roll20/` | Roll20 prep: grid-sized maps, transparent tokens, statblock data, and a sheet-filling console helper. See its [README](tools/roll20/README.md). |
 | `.claude/skills/` | Claude Code skills that write the notes (below). |
 | `CLAUDE.md` | Instructions for Claude Code, including the git workflow (all work goes through the `claude-code` branch and a PR). |
@@ -37,6 +38,8 @@ DM tooling lives in `.claude/skills/`.
 | `magic-item-forge` | Drafts 5.5e magic items at a chosen rarity with setting-appropriate flavor. |
 | `campaign-chronicle` | Captures or drafts session notes and world notes, cross-linked and indexed. Also writes Token Prompts for portrait art. |
 | `encounter-weaver` | Designs extended encounters that branch between skill challenges and combat. Also writes Scene Backdrop prompts. |
+| `pc-stats-sync` | Pulls the PCs' current stats from the Roll20 sheets into `tools/sim/pcs/`. |
+| `encounter-sim` | Writes a simulator spec for an encounter, runs it, and explains what to retune. |
 | `roll20-map-drawer` | Draws a node's battlemap straight into Roll20 with its drawing tools, from a re-runnable script in `tools/roll20/drawn/`. |
 
 ## Conventions

@@ -1,0 +1,206 @@
+{
+  "name": "Phil Bernard (He Is Risen Indeed)",
+  "class": "Paladin",
+  "subclass": "Oath of Vengeance",
+  "species": "Half Dwarf",
+  "level": 5,
+  "pb": 3,
+  "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 8,
+    "wis": 8,
+    "cha": 16
+  },
+  "mods": {
+    "str": 4,
+    "dex": 1,
+    "con": 2,
+    "int": -1,
+    "wis": -1,
+    "cha": 3
+  },
+  "saves": {
+    "str": 4,
+    "dex": 1,
+    "con": 2,
+    "int": -1,
+    "wis": 2,
+    "cha": 6
+  },
+  "hp_max": 54,
+  "hp_current": 54,
+  "ac": 17,
+  "speed": 30,
+  "initiative": 4,
+  "hit_die": "d10",
+  "hit_dice": 5,
+  "spell_dc": 14,
+  "spellcasting": "cha",
+  "slots": {
+    "1": 4,
+    "2": 2
+  },
+  "spells": {
+    "Shield of Faith": 1,
+    "Find Steed": 2,
+    "Divine Smite": 1,
+    "Heroism": 1,
+    "Hunter's Mark": 1,
+    "Prayer of Healing": 2,
+    "Hold Person": 2,
+    "Bless": 1,
+    "Misty Step": 2,
+    "Aid": 2,
+    "Bane": 1
+  },
+  "attacks": [
+    {
+      "name": "Light Crossbow",
+      "kind": "ranged",
+      "to_hit": 4,
+      "damage": [
+        {
+          "dice": "1d8",
+          "bonus": 1,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "80/320 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Greatsword +1",
+      "kind": "melee",
+      "to_hit": 8,
+      "damage": [
+        {
+          "dice": "2d6",
+          "bonus": 5,
+          "type": "slashing",
+          "gwf": true
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Unarmed Strike",
+      "kind": "melee",
+      "to_hit": 7,
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 5,
+          "type": "bludgeoning",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    }
+  ],
+  "save_attacks": [
+    {
+      "name": "Throw Holy Water",
+      "dc": 12,
+      "save": "dex",
+      "damage": [
+        {
+          "dice": "2d8",
+          "bonus": 0,
+          "type": "radiant",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "2d8 Radiant damage if it is a Fiend or an Undead.",
+      "aoe": {},
+      "spell_level": null
+    },
+    {
+      "name": "Bane",
+      "dc": 14,
+      "save": "cha",
+      "damage": [],
+      "half": false,
+      "on_fail": "Whenever a target that fails this save makes an attack roll or a saving throw before the spell ends, the target must subtract 1d4 from the attack roll or save.",
+      "aoe": {},
+      "spell_level": 1
+    },
+    {
+      "name": "Hold Person",
+      "dc": 14,
+      "save": "wis",
+      "damage": [],
+      "half": false,
+      "on_fail": "Target has the Paralyzed condition for the duration.",
+      "aoe": {},
+      "spell_level": 2
+    }
+  ],
+  "heals": [
+    {
+      "name": "Prayer of Healing Healing",
+      "dice": "2d8",
+      "bonus": 0,
+      "temp": false
+    },
+    {
+      "name": "Heroism Temporary HP",
+      "dice": "",
+      "bonus": 3,
+      "temp": true
+    }
+  ],
+  "resources": {
+    "Divine Smite": {
+      "max": 1,
+      "current": 1,
+      "recovery": "long"
+    },
+    "Lay On Hands": {
+      "max": 25,
+      "current": 25,
+      "recovery": "long"
+    },
+    "Faithful Steed": {
+      "max": 1,
+      "current": 1,
+      "recovery": "long"
+    },
+    "Channel Divinity": {
+      "max": 2,
+      "current": 2,
+      "recovery": "short"
+    }
+  },
+  "resistances": [],
+  "features": [
+    "Ability Score Improvement",
+    "Alert",
+    "Channel Divinity",
+    "Channel Divinity - Divine Sense",
+    "Darkvision",
+    "Extra Attack",
+    "Faithful Steed",
+    "Fighting Style",
+    "Great Weapon Fighting",
+    "Lay On Hands",
+    "Oath of Vengeance Spells",
+    "Paladin's Smite",
+    "Skillful",
+    "Spellcasting",
+    "Stonecunning",
+    "Tough",
+    "Versatile",
+    "Vow of Enmity",
+    "Weapon Mastery"
+  ],
+  "slug": "phil-bernard"
+}

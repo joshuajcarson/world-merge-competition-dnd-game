@@ -1,0 +1,84 @@
+# Simulator spec for encounters/the-holdout.md. Run:
+#   python tools/sim/sim.py tools/sim/encounters/the-holdout.yaml -n 1000
+# Monsters are slugs in tools/roll20/npcs/. "chance" numbers are guesses at how often this table
+# does the thing; change them to ask "what if they don't?".
+name: The Holdout
+source: encounters/the-holdout.md
+
+# Fae conscripts break when no elf is left to drive them (Shadow Fae "Conscript").
+x-conscripts: &conscripts
+  shadow-fae-picket: [moon-elf, the-head-chef]
+  shadow-fae-lantern-bearer: [moon-elf, the-head-chef]
+
+fights:
+  - id: B
+    name: The Picket
+    rest_before: long
+    flee: *conscripts
+    waves:
+      - {round: 1, foes: {shadow-fae-picket: 8, moon-elf-hunter: 3, shadow-fae-lantern-bearer: 1, moon-elf-netter: 1}}
+      - {round: 2, from: moonwell, foes: {shadow-fae-picket: 4, moon-elf-hunter: 2}}
+      - {round: 3, from: moonwell, foes: {shadow-fae-picket: 4, moon-elf-netter: 1, shadow-fae-lantern-bearer: 1}}
+    levers:
+      - {name: Relief-party bluff (act first), chance: 0.5, effect: surprise}
+      - {name: Cap the moonwell, chance: 0.6, priority: true, from_round: 1, dc: 10, bonus: 5, effect: cancel_waves, source: moonwell}
+    allies:
+      - {name: Vashti Glass-of-Night, creature: vashti-glass-of-night, chance: 0.4}
+
+  - id: C
+    name: The Larder
+    flee: *conscripts
+    waves:
+      - {round: 1, foes: {moon-elf-butcher: 1, moon-elf-hunter: 4, shadow-fae-picket: 6}}
+      - {round: 2, from: moonwell, foes: {moon-elf-netter: 2, shadow-fae-picket: 4}}
+      - {round: 3, from: back-door, foes: {moon-elf-hunter: 4}}
+      - {round: 4, from: moonwell, foes: {moon-elf-butcher: 1}}
+    levers:
+      - {name: Cap the pantry moonwell, chance: 0.6, priority: true, from_round: 1, dc: 10, bonus: 5, effect: cancel_waves, source: moonwell}
+      - {name: Tip a cauldron, chance: 0.5, from_round: 1, dc: 10, bonus: 4, effect: damage, damage: 2d6, save: dex, save_dc: 12, targets: 3}
+    allies:
+      - {name: Sorrel Quietspoon, creature: sorrel-quietspoon, chance: 0.5}
+
+  - id: D
+    name: The Drill Yard
+    skip_chance: 0.75          # the exhibition bout usually replaces the fight
+    flee: *conscripts
+    waves:
+      - {round: 1, foes: {moon-elf-hunter: 6, moon-elf-netter: 2, shadow-fae-picket: 4}}
+    levers:
+      - {name: Topple the score tower, chance: 0.4, from_round: 1, dc: 15, bonus: 5, effect: damage, damage: 3d6, save: dex, save_dc: 12, targets: 3}
+    allies:
+      - {name: Pell Ninthmoon, creature: pell-ninthmoon, chance: 0.6}
+      - {name: Ilvara Moonhook, creature: ilvara-moonhook, chance: 0.6}
+
+  # The Hunger Bell has rung: every wave goes for the defectors first.
+  - id: E
+    name: The Moon Tower
+    rest_before: short
+    rest_chance: 0.5
+    hunted: true
+    flee: *conscripts
+    waves:
+      - {round: 1, foes: {shadow-fae-picket: 6, shadow-fae-lantern-bearer: 2, moon-elf-hunter: 4}}
+      - {round: 2, from: moonwell, foes: {moon-elf-netter: 2, moon-elf-hunter: 2}}
+      - {round: 3, from: moonwell, foes: {moon-elf-butcher: 1, shadow-fae-picket: 4}}
+      - {round: 4, from: moonwell, foes: {moon-elf-hunter: 4, moon-elf-netter: 2}}
+      - {round: 5, from: moonwell, foes: {moon-elf-butcher: 1}}
+    levers:
+      - {name: Light the beacon, chance: 0.7, priority: true, from_round: 2, dc: 10, bonus: 5, successes: 1, effect: cancel_waves, source: moonwell}
+
+  - id: F
+    name: The Booth and the Moon Throne
+    boss: the-head-chef
+    hunted: true
+    flee: *conscripts
+    waves:
+      - {round: 1, foes: {the-head-chef: 1, moon-elf-hunter: 4, shadow-fae-picket: 4}}
+      - {round: 2, from: left-well, foes: {moon-elf-hunter: 4}}
+      - {round: 3, from: right-well, foes: {moon-elf-netter: 2, shadow-fae-picket: 4}}
+      - {round: 4, from: left-well, foes: {moon-elf-butcher: 1, moon-elf-hunter: 2}}
+      - {round: 5, every: 1, from: right-well, foes: {shadow-fae-picket: 4}}
+    levers:
+      # Ringing the Last Bell ends the fight: three DC 10 pulls, anyone can pull.
+      - {name: Ring the Last Bell, chance: 0.8, from_round: 2, dc: 10, bonus: 4, successes: 3, effect: end_fight, priority: true}
+      - {name: Cap the right moonwell, chance: 0.4, from_round: 1, dc: 10, bonus: 5, effect: cancel_waves, source: right-well}
