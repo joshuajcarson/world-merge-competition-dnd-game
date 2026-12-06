@@ -116,8 +116,10 @@ tell "this fight is too hard" from "the fights before it wore them down". The fl
 ## Known limits
 
 - **No grid.** Anyone can reach anyone. At most 3 melee foes can be on one target. Melee-only
-  foes spend their first turn closing in, and an area spell hits 1–5 foes by its size. This
-  favours foes with bows, and ignores chokepoints and cover.
+  foes spend their first turn closing in, and an area spell hits 1–5 foes by its size. Two
+  creatures count as adjacent for a round after a melee attack between them: a ranged attack
+  then has disadvantage, and a monster with a melee option switches to it against that enemy.
+  Nobody steps away to shoot, and chokepoints and cover are ignored.
 - Monsters never attack downed PCs, which flatters the party.
 - Terrain, fae pranks, The Usher and social beats only exist as levers.
 - A spell or feature the profile has but the brain doesn't know is listed under
