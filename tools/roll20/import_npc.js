@@ -1,5 +1,7 @@
 // Browser-side NPC importer for this game's "D&D 5E & 5.5E" sheet (dnd2024byroll20).
-// Paste into the Roll20 editor with Claude in Chrome's javascript_tool (GM), then:
+// Load it in the Roll20 editor with Claude in Chrome's javascript_tool (GM), served by serve.py:
+//   (0, eval)(await (await fetch('http://127.0.0.1:8765/import_npc.js')).text())
+// then:
 //   await __importNpc(json)            // json = one file from tools/roll20/npcs/ (build_npcs.py)
 //   await __importNpc(json, {dryRun: true})   // build and summarise, write nothing
 // Input is the ByteBard97/roll20-5e-npc-json-importer format (JSON_STRUCTURE.md), so the same
@@ -14,7 +16,14 @@
 //
 // Rules from this campaign's Roll20 notes: any "DC X <Ability> save" action becomes an Attack
 // with type "Attack Save" (the sheet rolls it); a second damage type (dmg2) is a second Damage
-// entry under the attack. Images still go in by hand (edit dialog) — scripts can't upload files.
+// entry under the attack.
+//
+// Images: a script can't put a file in an <input type=file>; only Claude in Chrome's file_upload
+// can, and it needs a find() ref. The helpers at the bottom do everything around that, per NPC:
+//   click the sheet header's pencil (find "pencil button in <name> sheet header")
+//   await __tagEdit(name, 'UP', 2)    -> find "UP0 file input" -> file_upload the portrait
+//   await __tagEdit(name, 'TK', 1)    -> find "TK0 file input" -> file_upload the token
+//   await __saveEdit(name, squares, ac, hp, nextName)   // saves, sets bars, opens the next sheet
 (() => {
   const TEMPLATE = 'Gemified Thrall';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -47,7 +56,7 @@
     if (!T) throw new Error('template character not found: ' + (o.template || TEMPLATE));
     await loadAttribs(T);
     const S = JSON.parse(JSON.stringify(attr(T, 'store').get('current'))), I = S.integrants.integrants;
-    // strip the template's own content (same rule as sheet_fill.js __clone), and old proficiencies
+    // strip the template's own content and its proficiencies; keep the unarmed strike
     const vs = Object.values(I);
     const atk = new Set(vs.filter(i => i.type === 'Attack' && i._id !== 'unarmed-strike').map(i => i._id));
     vs.forEach(i => { if (['Features', 'Action', 'Language', 'Proficiency'].includes(i.type) || atk.has(i._id) || atk.has(i.parentID) || (i.type === 'Defense' && !i.parentID)) delete I[i._id]; });
@@ -110,7 +119,7 @@
     (j.bonus_actions || []).forEach(a => addAttack(a, 'Bonus Action'));
     (j.reactions || []).forEach(a => addAttack(a, 'Reaction'));
 
-    // save and skill proficiencies (shape from sheet_fill.js __p)
+    // save and skill proficiencies
     const prof = (category, proficiency) => add(Object.assign(base(), { category, increaseIfAlreadyAt: false, notes: '', proficiency, proficiencyLevel: 'Proficient', rollAbility: 'Query Attribute', source: 'Custom', type: 'Proficiency' }));
     Object.keys(j.saves || {}).forEach(k => prof('Saving Throw', ABIL[k]));
     Object.keys(j.skills || {}).forEach(k => prof('Skill', cap(k.replace(/_/g, ' '))));
@@ -142,6 +151,40 @@
       bar2_value: ac, bar3_value: hp, bar3_max: hp, showplayers_bar2: true, showplayers_bar3: showHP, playersedit_bar2: true, playersedit_bar3: showHP });
     c.updateBlobs({ defaulttoken: JSON.stringify(t) });
     return name + ': bars set';
+  };
+  // --- edit-dialog helpers for the avatar/token uploads (see the header) ---
+  const editor = name => [...document.querySelectorAll('.charactereditor')].find(e => {
+    const d = e.closest('.ui-dialog');
+    return d && d.style.display !== 'none' && (d.querySelector('.ui-dialog-title')?.textContent || '').includes(name);
+  });
+  // Label the open edit dialog's file inputs <prefix>0, <prefix>1... once it shows `want` of
+  // them (2 when empty, 1 after the portrait lands), so find() can tell them apart.
+  window.__tagEdit = async (name, prefix, want) => {
+    let n = 0;
+    for (let i = 0; i < 20; i++) {
+      const ed = editor(name);
+      if (ed) {
+        document.querySelectorAll('input[type=file][aria-label^="UP"], input[type=file][aria-label^="TK"]').forEach(x => x.removeAttribute('aria-label'));
+        const f = [...ed.querySelectorAll('input[type=file]')];
+        f.forEach((x, k) => x.setAttribute('aria-label', prefix + k));
+        if ((n = f.length) === want) return n;
+      }
+      await sleep(1000);
+    }
+    return 'timeout: ' + n + ' file inputs';
+  };
+  // After the token upload: wait for it to land, Save Changes, set the bars, close the sheets,
+  // and open the next character's sheet so its pencil can be found.
+  window.__saveEdit = async (name, squares, ac, hp, next) => {
+    let ed;
+    for (let i = 0; i < 20 && (!(ed = editor(name)) || ed.querySelector('input[type=file]')); i++) await sleep(1000);
+    if (!ed || ed.querySelector('input[type=file]')) return name + ': upload not finished';
+    [...ed.closest('.ui-dialog').querySelectorAll('button')].find(b => /Save Changes/.test(b.textContent)).click();
+    await sleep(2500);
+    const r = __tokenBars(name, squares, ac, hp);
+    document.querySelectorAll('.asv__close').forEach(b => b.offsetParent && b.click());
+    if (next) { byName(next).view.showDialog(); await sleep(2500); }
+    return r;
   };
   return 'importer ready';
 })();

@@ -11,6 +11,7 @@ Encounters in LEGACY keep the old 22x15 (1540x1050) size they were built in Roll
 Writes tools/roll20/maps/<encounter>__<node>.png and prints the page size to enter
 in Roll20 (width x height in squares, at 70 px per square).
 """
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -24,9 +25,11 @@ LEGACY = {"open-season", "sweethearts-of-sears", "the-blue-wave", "the-demerit-c
           "the-dust-flats", "the-golden-goose-chase", "the-underspill", "the-verdigris-clearing"}
 # Theater-of-the-mind scenes: 16:9 backdrops, not gridded maps. Resized to the page
 # width of 1540 px keeping aspect, so no stretch and no grid fit.
-BACKDROPS = {"the-underspill/node-a", "the-underspill/node-b", "the-underspill/node-j",
-             "open-season/node-a", "open-season/node-b", "open-season/node-c", "open-season/node-d", "open-season/node-e", "open-season/node-f",
-             "the-holdout/node-a", "the-holdout/node-d", "the-holdout/hunger-bell", "the-holdout/ending"}
+# A backdrop is any image an encounter file links as "![Scene: ...](...)" (generate_battlemap.py
+# --backdrop --pick writes that link). Those keep their aspect ratio and get no grid.
+BACKDROPS = {f"{slug}/{name}" for slug, name in re.findall(
+    r"!\[Scene[^\]]*\]\(\.\./assets/images/encounters/([^/]+)/([^/.]+)\.png\)",
+    "".join(f.read_text(encoding="utf-8") for f in (ROOT / "encounters").glob("*.md")))}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

@@ -120,9 +120,9 @@ the scene plays. What worked:
 - SDXL can't show motion. "Rising water" needs a visible cue, like waterline marks or
   a half-drowned marker, and even then it reads as mood, not as literal motion.
 
-`generate_battlemap.py` doesn't read Scene Backdrop blocks. See
-`tools/image-gen/README.md` ("Scene backdrops") for how they're generated, and add the
-image to `BACKDROPS` in `tools/roll20/build_maps.py`.
+Generate one with `generate_battlemap.py <slug> --node "Node X" --backdrop --count 4`,
+then `--pick` (see `tools/image-gen/README.md`, "Scene backdrops"). The picked image is
+linked as `![Scene: ...]`, which is how `tools/roll20/build_maps.py` knows it's a backdrop.
 
 ## Keep the prompt short — long prompts stop producing battlemaps
 

@@ -9,7 +9,7 @@ A drawn map is a JavaScript file of shapes in grid units. It runs in the Roll20 
 draws onto a page with the same path and text objects as Roll20's Draw and Text tools. Unlike a
 generated image, it contains exactly what the node calls for: every cauldron, ravine, rope
 and moonwell the Environment section names is where the fight needs it, labelled with its
-mechanic. A redraw is one paste. Proven 2026-12-06 on The Holdout's four fight maps
+mechanic. A redraw is one call. Proven 2026-12-06 on The Holdout's four fight maps
 (`tools/roll20/drawn/the-holdout__node-{b,c,e,f}.js`).
 
 The pieces:
@@ -80,9 +80,14 @@ anything here before going to Roll20.
 Use **Claude in Chrome**: the built-in browser fails Roll20's Cloudflare check. Open the
 game's editor as GM.
 
-- Once per editor load: send the whole of `draw_helpers.js` with `javascript_tool`. It
-  defines `window.__d`, which a reload wipes.
-- Then send the whole map script in one `javascript_tool` call. Top-level `await` works.
+- Run `python tools/roll20/serve.py` in the background. It serves `tools/roll20/` to the
+  Roll20 page on localhost:8765, so the scripts load by `fetch` and don't have to be pasted.
+- Once per editor load, in `javascript_tool`:
+  `(0,eval)(await (await fetch('http://127.0.0.1:8765/draw_helpers.js')).text())`. It defines
+  `window.__d`, which a reload wipes.
+- Then run the map script. It uses top-level `await`, so wrap it:
+  `await (0,eval)('(async()=>{' + await (await fetch('http://127.0.0.1:8765/drawn/<file>.js')).text() + '\n})()'); __d.count()`.
+  Or paste it whole in one call; top-level `await` works in a pasted script.
   `__d.page(name)` makes the page, or reuses it by exact name, and switches the GM view to
   it. `__d.clear()` wipes that page's drawings and texts (not tokens), so a rerun redraws in
   place. The script ends with `__d.count()`, which should match the offline check.

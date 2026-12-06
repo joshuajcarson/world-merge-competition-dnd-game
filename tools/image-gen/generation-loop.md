@@ -16,7 +16,12 @@ Generation runs through Forge on the DM's GPU; setup and every flag are in
    style/LoRA text it added) and the four images — open each PNG with the Read tool so
    the DM can see them, with one honest line per image and a recommendation. Say
    plainly when the output misses the prompt; don't oversell.
+   For more than one batch, `python contact_sheet.py <slug>` puts the four in one
+   lettered image. Show one image and then its question, then the next image and its
+   question. Don't show every image first and ask all the questions at the end.
 4. **Only the DM picks.** Run `--pick <seed>` for the image they choose. If none are
    good, run `--count 4` again (new candidates are added alongside the old), adjusting
    one thing at a time — prompt wording, or `--lora-weight` — and say what changed.
+   If two batches in a row miss a prop or pose, stop rewording. Draw a base sketch
+   instead (`sketches/`, README "Starting a portrait from a sketch").
 5. **Report what landed:** the file in `assets/images/...`, and where it's referenced.

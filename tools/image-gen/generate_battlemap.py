@@ -14,6 +14,10 @@ Usage:
 Pick from a batch instead of taking the first result:
     python generate_battlemap.py the-golden-goose-chase --node "Node A" --count 4
     python generate_battlemap.py the-golden-goose-chase --node "Node A" --pick 123456
+Theater-of-the-mind nodes have a "**Scene Backdrop.**" block instead; add --backdrop
+(no LoRA, 1344x768, no upscale, linked as "![Scene: ...]" so build_maps.py treats it
+as a backdrop):
+    python generate_battlemap.py the-holdout --node "Node A" --backdrop --count 4
 Candidates are saved un-upscaled in tools/image-gen/candidates/ (not committed).
 --pick upscales only the chosen one and saves it into assets/. Re-run --count to
 add more candidates if none are good.
@@ -31,6 +35,9 @@ from forge_client import ForgeClient, build_lora_tag
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 BATTLEMAP_PROMPT_RE = re.compile(r"\*\*Battlemap Prompt\.\*\*.*?```\n(.*?)```", re.DOTALL)
+BACKDROP_PROMPT_RE = re.compile(r"\*\*Scene Backdrop\.\*\*.*?```\n(.*?)```", re.DOTALL)
+BACKDROP_NEGATIVE = ("people, person, figure, silhouette, character, crowd, text, watermark, signature, "
+                     "grid, map, parchment, border, frame, blurry, low quality")
 NODE_HEADING_RE = re.compile(r"^###\s+.*$", re.MULTILINE)
 
 
@@ -56,19 +63,20 @@ def section_for_node(text, node_label):
     return text[start:end]
 
 
-def extract_battlemap_prompt(text, node_label=None):
+def extract_battlemap_prompt(text, node_label=None, backdrop=False):
     search_space = section_for_node(text, node_label) if node_label else text
-    match = BATTLEMAP_PROMPT_RE.search(search_space)
+    match = (BACKDROP_PROMPT_RE if backdrop else BATTLEMAP_PROMPT_RE).search(search_space)
     if not match:
         where = f"node '{node_label}'" if node_label else "this file"
+        block = "Scene Backdrop" if backdrop else "Battlemap Prompt"
         raise ValueError(
-            f"No '**Battlemap Prompt.**' fenced code block found in {where}. Add one first — "
+            f"No '**{block}.**' fenced code block found in {where}. Add one first — "
             "see .claude/skills/encounter-weaver/references/battlemap-style.md"
         )
     return match.group(1).strip()
 
 
-def embed_battlemap(encounter_path, node_label, slug, label):
+def embed_battlemap(encounter_path, node_label, slug, label, backdrop=False):
     """Put the chosen map into the encounter file, right under its Battlemap Prompt.
 
     The link is relative to encounters/ so it resolves both in the GitHub repo browser
@@ -84,10 +92,11 @@ def embed_battlemap(encounter_path, node_label, slug, label):
         section = section_for_node(text, node_label)
         start = text.index(section)
         end = start + len(section)
-    match = BATTLEMAP_PROMPT_RE.search(text, start, end)
+    match = (BACKDROP_PROMPT_RE if backdrop else BATTLEMAP_PROMPT_RE).search(text, start, end)
     if not match:
         return False
-    alt = f"Battlemap: {node_label}" if node_label else "Battlemap"
+    kind = "Scene" if backdrop else "Battlemap"
+    alt = f"{kind}: {node_label}" if node_label else kind
     embed = "\n\n" + f"![{alt}]({rel})" + "\n"
     text = text[: match.end()] + embed + text[match.end():]
     encounter_path.write_text(text, encoding="utf-8")
@@ -114,11 +123,14 @@ def main():
     parser.add_argument("--lora-weight", type=float, default=None, help="Override battlemap.lora.weight from config.yaml for this run (lower = less of the LoRA's clean map look, more of the base model's own detail)")
     parser.add_argument("--extra-detail", default=None, help="Replace battlemap.extra_detail for this run (the default asks for trees and wildflowers, wrong for caves); pass \"\" to turn it off")
     parser.add_argument("--extra-negative", default=None, help="Append to the negative prompt for this run, e.g. 'grass, trees, plants, sky'")
+    parser.add_argument("--backdrop", action="store_true", help="Use the node's Scene Backdrop block: painterly 1344x768, no LoRA, no upscale")
     parser.add_argument("--config", default=None)
     parser.add_argument("--no-upscale", action="store_true", help="Skip the upscale pass and save the raw generation size")
     parser.add_argument("--no-embed", action="store_true", help="Don't add the image to the encounter file under its Battlemap Prompt")
     args = parser.parse_args()
 
+    if args.backdrop:
+        args.no_upscale = True
     cfg = load_config(args.config)
     bcfg = cfg["battlemap"]
     client = ForgeClient(cfg["forge"]["base_url"])
@@ -139,9 +151,13 @@ def main():
 
     encounter_path = find_encounter_file(args.slug)
     text = encounter_path.read_text(encoding="utf-8")
-    prompt = extract_battlemap_prompt(text, args.node)
+    prompt = extract_battlemap_prompt(text, args.node, args.backdrop)
 
     client.set_checkpoint(bcfg["checkpoint"])
+    if args.backdrop:
+        negative = BACKDROP_NEGATIVE + (", " + args.extra_negative if args.extra_negative else "")
+        images = client.txt2img(prompt=prompt, negative_prompt=negative, width=1344, height=768, seed=args.seed, count=args.count)
+        return finish_generation(args, client, bcfg, prompt, images, cdir, out_path, label)
 
     trigger_words = bcfg["lora"].get("trigger_words", "")
     full_prompt = f"{trigger_words}, {prompt}" if trigger_words else prompt
@@ -167,6 +183,10 @@ def main():
         count=args.count,
     )
 
+    finish_generation(args, client, bcfg, full_prompt, images, cdir, out_path, label)
+
+
+def finish_generation(args, client, bcfg, full_prompt, images, cdir, out_path, label):
     if args.count > 1:
         print("Prompt sent to Forge:")
         print(full_prompt)
@@ -175,7 +195,7 @@ def main():
             print(f"  seed {seed}: {path}")
         print()
         node_arg = f' --node "{args.node}"' if args.node else ""
-        label_arg = f" --label {args.label}" if args.label else ""
+        label_arg = (f" --label {args.label}" if args.label else "") + (" --backdrop" if args.backdrop else "")
         print("Open those, then keep one with:")
         print(f"  python generate_battlemap.py {args.slug}{node_arg}{label_arg} --pick <seed>")
         print(f"or run --count {args.count} again for a fresh batch. Nothing has been written to assets/.")
@@ -193,7 +213,7 @@ def finish_embed(args, label):
     if args.no_embed:
         return
     path = find_encounter_file(args.slug)
-    if embed_battlemap(path, args.node, args.slug, label):
+    if embed_battlemap(path, args.node, args.slug, label, args.backdrop):
         print(f"Embedded the map in {path.relative_to(REPO_ROOT)} under its Battlemap Prompt.")
     else:
         print("Encounter file already links this image (or has no Battlemap Prompt to attach it to); left unchanged.")

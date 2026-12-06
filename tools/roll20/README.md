@@ -15,7 +15,6 @@ The game uses the **"D&D Fifth Edition (5E & 5.5E)"** character sheet.
 | `npcs/` | One statblock per creature as JSON. Use it as a reference when entering a sheet. | `build_npcs.py` |
 | `import_npc.js` | Browser-console importer: one `npcs/*.json` becomes a finished sheet on this game's 5.5 sheet. | written by hand |
 | `serve.py` | Serves this folder to the Roll20 page on localhost:8765. | written by hand |
-| `sheet_fill.js` | Older browser-console helpers that fill an NPC sheet piece by piece. | written by hand |
 
 Run the scripts from the repo root. They need Pillow (`build_maps.py`) and
 `opencv-python-headless` + `numpy` (`build_tokens.py`). `build_npcs.py` uses only the
@@ -30,7 +29,8 @@ python tools/roll20/build_npcs.py
 - **`build_maps.py`** resizes every `assets/images/encounters/*/*.png`. Images listed
   in its `BACKDROPS` set keep their aspect ratio. Everything else is stretched less
   than 1% to fit 22x15 squares. When you add a new backdrop, add it to `BACKDROPS`.
-- **`build_tokens.py`** builds the creatures listed in `SOURCES`. It cuts each
+- **`build_tokens.py`** builds the creatures listed in `SOURCES` (or only the names
+  given as arguments: `build_tokens.py moon-elf-hunter the-head-chef`). It cuts each
   creature out with OpenCV GrabCut, which works on flat or gradient backgrounds. If a
   portrait has a busy background or a floor shadow, add it to `CIRCLE` to get a round
   bust token instead. Check every token by eye.
@@ -99,33 +99,22 @@ How it works: the 5.5 sheet stores an NPC as five attributes. Everything that ma
 in `store`, a JSON object whose `integrants` hold abilities, AC, HP, features, attacks,
 damage and proficiencies. `c.attribs.fetch(c.attribs)` loads the attributes without
 opening the sheet. The importer clones the template NPC (Gemified Thrall), strips its
-content, and writes the statblock in. It follows rules 3 and 4 below on its own: save
+content, and writes the statblock in. It follows the sheet rules below on its own: save
 actions become Attack Saves, and `dmg2` becomes a second Damage entry. The JSON has no
 place for a melee attack's reach when it is not in `distance`, and extra speeds (fly,
 climb) haven't been tested yet.
 
-The older by-hand route:
+Sheet rules the importer follows, and that apply to any sheet edited by hand:
 
-1. **Journal > + Character** creates a character with a random name and opens its edit
-   dialog. Set the name with `form_input` and click **Save Changes**.
-2. Fill the sheet by script with `sheet_fill.js`. It's much faster than the form. Its
-   header comment covers the details:
-   - Open the target sheet once so its attributes load. For the first creature,
-     click **NPC** on the setup screen. Then close the sheet.
-   - Paste `sheet_fill.js` with `javascript_tool`.
-   - `__clone` copies a finished NPC and swaps in the new core numbers.
-   - `__f` adds traits, actions, attacks with damage, languages, resistances and
-     darkvision.
-   - `__p` adds save and skill proficiencies and melee reach.
-   - Reopen the sheet to confirm it rendered. A bad key does nothing and gives no
-     error.
-3. **Any action phrased as "DC X [Ability] save" is an Attack with Attack Type
-   "Attack Save"**, with the save ability and DC filled in. That makes Roll20 roll the
-   save and print the right chat text. Any other type leaves it as plain text.
-   `sheet_fill.js` takes `save:{ability, dc}`.
-4. **A second damage type on one attack** is a second Damage entry under that Attack.
-   `__f` takes `dmg:[{...},{...}]`. The form shows the extra-damage control only after
-   Sheet Settings > layout is set to "Standard".
+- **Any action phrased as "DC X [Ability] save" is an Attack with Attack Type
+  "Attack Save"**, with the save ability and DC filled in. That makes Roll20 roll the
+  save and print the right chat text. Any other type leaves it as plain text.
+- **A second damage type on one attack** is a second Damage entry under that Attack. The
+  form shows the extra-damage control only after Sheet Settings > layout is set to
+  "Standard".
+- To add an NPC: add its statblock to `build_npcs.py`, run it, then import. Fix
+  mistakes in `build_npcs.py` and import again. The import updates the existing
+  character in place.
 
 If you have to use the form:
 
@@ -137,13 +126,21 @@ If you have to use the form:
 
 ### Avatars and tokens
 
-1. Open the character's edit dialog. Tag the dialog's file inputs (`UPLOAD0`, `UPLOAD1`).
-2. Upload the avatar (`assets/images/...`) to the first input and wait about 6 s while
-   the dialog re-renders.
-3. Re-tag, then upload the token (`tools/roll20/tokens/...`) to the remaining input.
-   Click **Save Changes**.
+Only Claude in Chrome's `file_upload` can fill a file input, and it needs a `find` ref.
+`import_npc.js` has helpers that do everything around that. For each NPC:
 
-Set bars, nameplate and size by writing the default-token blob. It's faster than the
+1. Open its sheet (`c.view.showDialog()`, or `__saveEdit` opens the next one). Click the
+   **pencil** in the sheet header (find "pencil button in NAME sheet header").
+2. `await __tagEdit(NAME, 'UP', 2)`, find "UP0 file input", and `file_upload` the
+   portrait (`assets/images/npcs/<slug>.png`).
+3. `await __tagEdit(NAME, 'TK', 1)` waits for the portrait to land. Find "TK0 file
+   input" and `file_upload` the token (`tools/roll20/tokens/<slug>.png`).
+4. `await __saveEdit(NAME, squares, AC, HP, NEXT_NAME)` saves the dialog, sets the token
+   bars, and opens the next sheet.
+
+Steps 2–4 fit in a `browser_batch` each. The ten Holdout NPCs took about 30 calls.
+
+`__tokenBars` (which `__saveEdit` calls) sets bars, nameplate and size by writing the default-token blob. It's faster than the
 Token Settings dialog. `c.save()` does **not** persist it, but `c.updateBlobs()` does:
 
 ```js
