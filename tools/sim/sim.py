@@ -277,8 +277,14 @@ class Fight:
         self.levers = [lv for lv in self.levers if lv.get("effect") != "surprise"]
         self.hunted = spec.get("hunted", False)
         self.engaged = Counter()
+        self.touch = {}       # frozenset({a, b}) -> last round a melee attack passed between them
 
     # -- helpers
+    def adjacent_foes(self, u):
+        """Enemies in melee with u: one of them made or took a melee attack with u this round or last."""
+        # shortcut: no grid, so 'adjacent' = recent melee exchange; nobody steps away to shoot
+        return [v for v in self.enemies(u) if self.round - self.touch.get(frozenset((u, v)), -9) <= 1]
+
     def side_of(self, u):
         return "party" if u.side in ("pc", "ally") else "foe"
 
@@ -372,6 +378,8 @@ class Fight:
         if isinstance(att, Monster) and (att.starving and tgt.bloodied or att.pack and sum(1 for f in self.foes if f.up and f is not att) > 0):
             adv += 1
         dis = 0
+        if not melee and self.adjacent_foes(att):        # ranged attack with an enemy next to you
+            dis += 1
         if att.cond.get("restrained") or att.cond.get("frightened") or att.cond.get("prone"):
             dis += 1
         if att.mock:
@@ -384,6 +392,8 @@ class Fight:
     def make_attack(self, att, tgt, to_hit, dmg, kind="", melee=True, gwf=False, extra=None, riders=True):
         """One attack roll. Returns damage dealt (or -1 on a miss)."""
         adv = self.attack_adv(att, tgt, melee)
+        if melee:
+            self.touch[frozenset((att, tgt))] = self.round
         r = d20(adv, self.rng)
         bonus = to_hit + (self.rng.randint(1, 4) if att.bless else 0)
         crit = r == 20 or (tgt.cond.get("paralyzed") and melee and r > 1)
@@ -581,7 +591,12 @@ class Fight:
         for _ in range(n):
             atk = max(attacks, key=lambda a: avg(a["dmg"]))
             ranged = atk["ranged"]
-            t = self.pick_target(m, ranged=ranged)
+            adj, close = self.adjacent_foes(m), [a for a in attacks if not a["ranged"]]
+            if ranged and adj and close:             # someone's in its face: stab them rather than shoot at disadvantage
+                atk, ranged = max(close, key=lambda a: avg(a["dmg"])), False
+                t = self.rng.choice(adj)
+            else:
+                t = self.pick_target(m, ranged=ranged)
             if t is None and not ranged:
                 rng_atk = [a for a in attacks if a["ranged"]]
                 if rng_atk:

@@ -56,4 +56,15 @@ capped = {"id": "z", "waves": [{"round": 1, "foes": {"shadow-fae-picket": 2}},
 f = sim.Fight(capped, [sim.PC(p) for p in party], [], {"fights_left": 1, "spent": {}}, rng)
 assert f.run() == "win" and not any(m.slug == "the-head-chef" for m in f.foes)
 
+# ranged attacks with an enemy adjacent are at disadvantage; a hunter in melee draws its shortsword
+f = sim.Fight(easy, [sim.PC(p) for p in party], [], {"fights_left": 1, "spent": {}}, rng)
+f.round = 1
+hunter, pc = sim.Monster("moon-elf-hunter"), f.party[0]
+f.foes.append(hunter)
+assert f.attack_adv(hunter, pc, melee=False) == 0
+f.make_attack(pc, hunter, 0, (1, 1, 0))
+assert hunter in f.adjacent_foes(pc) and f.attack_adv(hunter, pc, melee=False) == -1
+f.round = 3
+assert f.attack_adv(hunter, pc, melee=False) == 0
+
 print("ok")
