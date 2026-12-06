@@ -96,6 +96,7 @@ tell "this fight is too hard" from "the fights before it wore them down". The fl
 
 ## How the party plays (competent, not optimal)
 
+- Anyone whose best weapon is melee fights on the front line.
 - Focus fire: kill what can die this turn, otherwise the most damage per hit point. Paralyzed
   foes go first for melee.
 - Use the best expected-damage option: weapon routine (Extra Attack, GWF, Hunter's Mark),
@@ -107,8 +108,8 @@ tell "this fight is too hard" from "the fights before it wore them down". The fl
 - Get a downed friend up first, with Healing Word, Lay On Hands, Hand of Healing, Cure Wounds
   or Healing Hands.
 - Class kit: Divine Smite on big targets, Vow of Enmity on the boss, Flurry of Blows, Deflect
-  Attacks, Shield, the Armorer's Defensive Field and Thunder Pulse taunt, Bardic Inspiration,
-  Lucky, and Celestial Revelation's extra damage.
+  Attacks, Stunning Strike, Shield, the Armorer's Defensive Field and Thunder Pulse taunt, Bardic
+  Inspiration (with Dazzling Footwork's Unarmed Strike riding along), Lucky, and Celestial Revelation's extra damage.
 - Between fights with no rest, downed PCs wake at 1 HP, the paladin spends Lay On Hands up to
   half HP, and Prayer of Healing goes out if the party is below half. A short rest spends hit
   dice up to 75% HP and refills short-rest resources.

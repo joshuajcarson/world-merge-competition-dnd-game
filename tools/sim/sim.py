@@ -235,7 +235,7 @@ class PC(Unit):
         weapons = [a for a in prof["attacks"] if a["kind"] in ("melee", "ranged") and a["to_hit"] is not None
                    and a["damage"] and a["damage"][0]["dice"]]
         self.weapon = max(weapons, key=lambda a: p_hit(a["to_hit"], 14) * sum(avg(parse_dice(d["dice"])) + d["bonus"] for d in a["damage"]))
-        self.front = self.weapon["kind"] == "melee" and cls != "Bard"
+        self.front = self.weapon["kind"] == "melee"
         self.saveatk = {a["name"]: a for a in prof["save_attacks"]}
         self.heals = {h["name"]: h for h in prof["heals"]}
         self.base_ac = self.ac
@@ -712,12 +712,16 @@ class Fight:
             p.marked = self.choose_target(p, foes)
             bonus = False
             self.log[("used", p.slug, "Hunter's Mark")] += 1
-        if bonus and pc["class"] == "Bard" and p.res.get("Bardic Inspiration", 0) > 0 and self.round <= 4:
+        footwork = "Dazzling Footwork" in pc["features"] and p.weapon["name"].startswith("Unarmed")
+        if bonus and pc["class"] == "Bard" and p.res.get("Bardic Inspiration", 0) > 0 and (self.round <= 4 or footwork and foes):
             mates = [x for x in self.party if x is not p and x.up and not x.insp]
             if mates:
                 p.res["Bardic Inspiration"] -= 1
                 max(mates, key=lambda x: x.weapon["to_hit"]).insp = 8 if pc["level"] < 10 else 10
                 bonus = False
+                if footwork and foes:              # Agile Strikes: an Unarmed Strike rides along with the Inspiration
+                    self.weapon_hit(p, self.choose_target(p, foes))
+                    self.log[("used", p.slug, "Agile Strikes")] += 1
 
         # ---- the action
         if action and (foes or self.levers):

@@ -67,4 +67,17 @@ assert hunter in f.adjacent_foes(pc) and f.attack_adv(hunter, pc, melee=False) =
 f.round = 3
 assert f.attack_adv(hunter, pc, melee=False) == 0
 
+# Mitch fights up front, and Bardic Inspiration brings an Unarmed Strike (Agile Strikes)
+if "mitch-saddlerash" in profs:
+    strikes = 0
+    for _ in range(20):
+        f = sim.Fight(easy, [sim.PC(p) for p in party], [], {"fights_left": 1, "spent": {}}, rng)
+        mitch = next(x for x in f.party if x.slug == "mitch-saddlerash")
+        assert mitch.front
+        f.round = 1
+        f.foes.append(sim.Monster("the-head-chef"))
+        f.pc_turn(mitch)
+        strikes += f.log[("used", "mitch-saddlerash", "Agile Strikes")]
+    assert strikes > 0
+
 print("ok")
