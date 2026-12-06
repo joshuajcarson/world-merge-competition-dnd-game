@@ -158,6 +158,7 @@
       "temp": true
     }
   ],
+  "deflect": null,
   "resources": {
     "Divine Smite": {
       "max": 1,

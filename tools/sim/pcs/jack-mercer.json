@@ -314,6 +314,7 @@
       "temp": true
     }
   ],
+  "deflect": null,
   "resources": {
     "Cloud's Jaunt": {
       "max": 3,

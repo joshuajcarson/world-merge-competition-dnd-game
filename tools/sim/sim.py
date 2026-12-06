@@ -206,7 +206,7 @@ def load_npc(slug):
 # Spells/features the PC brain knows how to use. Anything else on a sheet is listed as not modelled.
 KNOWN = {"Bless", "Hold Person", "Hypnotic Pattern", "Healing Word", "Cure Wounds", "Prayer of Healing", "Shield",
          "Shield of Faith", "Aid", "Hunter's Mark", "Divine Smite", "Faerie Fire", "Heroism", "False Life",
-         "Shatter", "Thunderwave", "Dissonant Whispers", "Vicious Mockery", "Magic Missile", "Phantasmal Force",
+         "Shatter", "Thunderwave", "Stunning Strike", "Dissonant Whispers", "Vicious Mockery", "Magic Missile", "Phantasmal Force",
          "Bane"}
 UTILITY = {"Mending", "Guidance", "Detect Magic", "Mage Hand", "Feather Fall", "Message", "Minor Illusion", "Light",
            "Find Steed", "Misty Step", "Enlarge/Reduce", "Mirror Image", "Grease", "Web", "Command"}
@@ -365,7 +365,7 @@ class Fight:
 
     def attack_adv(self, att, tgt, melee=True):
         adv = 0
-        if tgt.cond.get("restrained") or tgt.cond.get("paralyzed") or tgt.cond.get("outlined") or tgt.cond.get("prone") and melee:
+        if tgt.cond.get("restrained") or tgt.cond.get("paralyzed") or tgt.cond.get("stunned") or tgt.cond.get("outlined") or tgt.cond.get("prone") and melee:
             adv += 1
         if tgt in att.adv_vs:
             adv += 1
@@ -408,8 +408,9 @@ class Fight:
         if not hit:
             return -1
         total = roll(dmg, crit, gwf, self.rng) + (extra or 0)
-        if isinstance(tgt, PC) and tgt.monk and tgt.reaction and total > 6:    # Deflect Attacks
-            red = roll(parse_dice("1d10"), rng=self.rng) + tgt.p["mods"]["dex"] + tgt.p["level"]
+        if isinstance(tgt, PC) and tgt.p.get("deflect") and tgt.reaction and total > 6:    # Deflect Attacks
+            dfl = tgt.p["deflect"]
+            red = roll(parse_dice(dfl["dice"]), rng=self.rng) + dfl["bonus"]
             tgt.reaction = False
             total = max(0, total - red)
             self.log[("used", tgt.slug, "Deflect Attacks")] += 1
@@ -420,7 +421,7 @@ class Fight:
         if ab == "dex" and tgt.cond.get("restrained"):
             adv -= 1
         bonus = tgt.saves.get(ab, 0) + (self.rng.randint(1, 4) if tgt.bless else 0)
-        if (tgt.cond.get("paralyzed") or tgt.cond.get("charmed_hp")) and ab in ("str", "dex"):
+        if (tgt.cond.get("paralyzed") or tgt.cond.get("charmed_hp") or tgt.cond.get("stunned")) and ab in ("str", "dex"):
             return False
         return d20(adv, self.rng) + bonus >= dc
 
@@ -518,6 +519,8 @@ class Fight:
 
     def monster_turn(self, m):
         m.turns += 1
+        if m.cond.pop("stunned", None):
+            return
         if m.cond.get("paralyzed"):
             if self.save(m, "wis", m.cond["paralyzed"]):
                 m.cond.pop("paralyzed")
@@ -783,6 +786,12 @@ class Fight:
             p._rider_used = True
         dealt = self.make_attack(p, t, p.weapon["to_hit"], dice, kind, melee=p.weapon["kind"] == "melee",
                                  gwf=gwf, extra=extra)
+        if dealt >= 0 and p.monk and "Stunning Strike" in p.p["features"] and t.up and not t.cond.get("stunned")                 and p.res.get("Focus Points", 0) > 0 and (self.boss is t or self.threat(t) >= 10) and getattr(p, "_stun_turn", 0) != p.turns:
+            p._stun_turn = p.turns
+            p.res["Focus Points"] -= 1
+            self.log[("used", p.slug, "Stunning Strike")] += 1
+            if not self.save(t, "con", 8 + p.p["pb"] + p.p["mods"]["wis"]):
+                t.cond["stunned"] = True
         if dealt >= 0:
             if "Thunder Pulse" in p.weapon["name"]:
                 t.taunt = p

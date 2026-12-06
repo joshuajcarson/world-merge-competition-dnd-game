@@ -1,10 +1,8 @@
 {
-  "sesug-tsirch": {
-    "_why": "Checked 2026-12-06 against the open sheet: it shows DEX +4 and CON +4 (HP 29, AC 15, Unarmed +6 1d6+4) though its listed scores are 14/16. Use the sheet's numbers. Its 'Unarmored Defense (Monk)' effect is switched off, so AC is 15, not 17.",
-    "mods": {"dex": 4, "con": 4}
-  },
   "mitch-saddlerash": {
     "_why": "Dazzling Footwork makes his unarmed strike 1d8 on the sheet; the store keeps the base 1d6.",
-    "attack_dice": {"Unarmed Strike (Dex)": "1d8"}
+    "attack_dice": {
+      "Unarmed Strike (Dex)": "1d8"
+    }
   }
 }
