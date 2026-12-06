@@ -36,7 +36,8 @@ DM tooling lives in `.claude/skills/`.
 |---|---|
 | `magic-item-forge` | Drafts 5.5e magic items at a chosen rarity with setting-appropriate flavor. |
 | `campaign-chronicle` | Captures or drafts session notes and world notes, cross-linked and indexed. Also writes Token Prompts for portrait art. |
-| `encounter-weaver` | Designs extended encounters that branch between skill challenges and combat. Also writes Battlemap Prompts. |
+| `encounter-weaver` | Designs extended encounters that branch between skill challenges and combat. Also writes Scene Backdrop prompts. |
+| `roll20-map-drawer` | Draws a node's battlemap straight into Roll20 with its drawing tools, from a re-runnable script in `tools/roll20/drawn/`. |
 
 ## Conventions
 

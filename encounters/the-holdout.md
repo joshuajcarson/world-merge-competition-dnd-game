@@ -263,6 +263,14 @@ watchtower lights, and woodsmoke that smells faintly of cooking.
 
 **Exit:** step through → **Node B**.
 
+**Scene Backdrop.** Theater of the mind. The door that shouldn't be open.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, a plain wooden door standing alone in the bare cinderblock wall of a dim 1990s shopping-mall stockroom, rising from the foreground to the exact center of the picture, a small brass placard on the door with a torn sticker, cold silver-violet dusk light leaking out from under and around the door, cardboard boxes and metal shelving
+```
+
+![Scene: The Door](../assets/images/encounters/the-holdout/node-a.png)
+
 ### Node B — The Picket
 
 **Situation:** A log gatehouse at the near end of a rope bridge over a shadow-filled ravine. A
@@ -299,6 +307,8 @@ The Usher: *"Here come the RELIEF TROOPS for the Lost Scouts!"*
 This is the warm-up: the party learns that waves keep coming until the well is capped.
 
 **Exit:** → **Node C**.
+
+**Battlemap.** Drawn in Roll20 with its drawing tools (33x23 squares), page "The Holdout - Node B: The Picket (drawn)". GM-layer labels mark each hazard. Redraw with `tools/roll20/drawn/the-holdout__node-b.js`.
 
 ### Node C — The Larder
 
@@ -338,6 +348,9 @@ look at THESE cuts."*
 
 **Exit:** → **Node D**. If the whole party drops, go to **Ending: On the Menu**.
 
+**Battlemap.** Drawn in Roll20 with its drawing tools (33x23 squares), page "The Holdout - Node C: The Larder (drawn)". GM-layer labels mark each hazard. Redraw with `tools/roll20/drawn/the-holdout__node-c.js`.
+
+
 ### Node D — The Drill Yard
 
 **Situation:** A training yard with straw dummies, weapon racks, and a tall score tower listing
@@ -363,6 +376,14 @@ This is mostly a social node and the session's big recruitment beat.
 
 **Exit:** leaving the yard fires **The Hunger Bell** if it hasn't already rung → **Node E**.
 
+**Scene Backdrop.** Theater of the mind. The Drill Yard and its score tower.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, a dusk-lit military training yard of packed earth with straw training dummies and wooden weapon racks, a tall wooden score board tower covered in carved tally marks rising from the foreground to the exact center of the picture, ragged crescent-moon banners, a long valley of cold blue-violet twilight behind
+```
+
+![Scene: The Drill Yard](../assets/images/encounters/the-holdout/node-d.png)
+
 ### The Hunger Bell (hard trigger)
 
 Every dinner bell in the valley rings at once. The Usher, flat and fast for once: *"Talent may NOT
@@ -372,6 +393,14 @@ malfunction: *"Oh, it's* mad*. Folks, it's MAD."*
 From now on, waves **target defectors first**, and dead defectors return hostile in the next wave
 (see [Hunted Defectors](#hunted-defectors)). Give the party one beat to react before the next
 outpost.
+
+**Scene Backdrop.** Theater of the mind. Every dinner bell in the valley rings at once.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, close-up of a huge black iron bell hanging from a heavy wooden frame, the bell fills the center of the picture, behind it a twilight valley with distant wooden watchtowers lit by pale silver lights, cold blue-violet dusk
+```
+
+![Scene: The Hunger Bell](../assets/images/encounters/the-holdout/hunger-bell.png)
 
 ### Node E — The Moon Tower
 
@@ -405,6 +434,8 @@ TEAM storms the tower! Win condition: LIGHT THE BEACON!"*
 - *Round 5:* 1 Butcher.
 
 **Exit:** → **Node F**. A retreat → **Ending: Walk Away**.
+
+**Battlemap.** Drawn in Roll20 with its drawing tools (33x23 squares), page "The Holdout - Node E: The Moon Tower (drawn)". GM-layer labels mark each hazard. Redraw with `tools/roll20/drawn/the-holdout__node-e.js`.
 
 ### Node F — The Booth and the Moon Throne
 
@@ -445,6 +476,9 @@ Watch. Forever."*
 - *Round 5 onward:* 4 Pickets per round, until the fight ends.
 - Any Node E waves skipped by the service stair join from Round 2.
 
+**Battlemap.** Drawn in Roll20 with its drawing tools (33x23 squares), page "The Holdout - Node F: The Booth (drawn)". GM-layer labels mark each hazard. Redraw with `tools/roll20/drawn/the-holdout__node-f.js`.
+
+
 ## Endings
 
 **The level.** This dungeon grants **one level (to level 6)**, the old Act One dungeon payout. It's
@@ -477,6 +511,14 @@ that. Walk Away and On the Menu don't close the set, so no level yet.
   shackles with Sorrel (or another would-be defector) quietly working the locks, and the kitchen
   is getting ready for service. It's a prison break with a cooking timer, and the level still waits
   at the Last Bell.
+
+**Scene Backdrop.** Theater of the mind. First Completion: dawn over the Moon Throne.
+
+```
+epic fantasy concept art matte painting, rich painterly brushwork, dramatic moody lighting, wide composition, completely empty and uninhabited, close-up of a large bronze bell hanging directly above an empty high-backed silver throne on a stone stage, the bell and throne fill the center of the picture, golden sunrise light breaking through cold violet twilight behind them
+```
+
+![Scene: First Completion](../assets/images/encounters/the-holdout/ending.png)
 
 **Defector tally (any ending where they leave):** each surviving defector moves into Briarwood.
 Record them as NPCs after the session.

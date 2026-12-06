@@ -1,5 +1,9 @@
 # Battlemap Style — Image Generator Prompts
 
+> **Since 2026-12-06, fight-node battlemaps are drawn in Roll20** with the
+> `roll20-map-drawer` skill, not generated here. Use this guide for **Scene Backdrops**,
+> and for a painted Forge battlemap only when the DM asks for one.
+
 Companion to
 `.claude/skills/campaign-chronicle/references/monster-art-style.md`, but
 for encounter battlemaps instead of NPC/monster tokens. Generated locally

@@ -1,0 +1,59 @@
+{
+  "name": "Shadow Fae Lantern-Bearer",
+  "size": "Small",
+  "type": "fey",
+  "alignment": "Neutral",
+  "ac": 13,
+  "hp": {
+    "average": 16,
+    "formula": "3d6+6"
+  },
+  "speed": "30 ft.",
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 8
+  },
+  "senses": "darkvision 60 ft., passive Perception 10",
+  "languages": "Sylvan, Elvish",
+  "cr": "1/2",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "A Shadow Fae conscript whose lantern pours out darkness instead of light.",
+  "traits": [
+    {
+      "name": "Conscript",
+      "desc": "Flees if no Moon Elf is within 30 feet of it at the start of its turn."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Multiattack",
+      "desc": "Two Dart attacks."
+    },
+    {
+      "name": "Dart",
+      "attack": {
+        "type": "Ranged",
+        "tohit": "+4",
+        "distance": "range 20/60 ft.",
+        "target": "one target",
+        "dmg1": "1d4+2",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 4 (1d4 + 2) piercing damage."
+    },
+    {
+      "name": "Gloom Lantern",
+      "desc": "Magical darkness fills a 10-foot radius around the lantern and moves with it, until the Bearer is incapacitated or the lantern breaks (AC 10, 5 HP)."
+    }
+  ],
+  "bonus_actions": [
+    {
+      "name": "Shadow Hop",
+      "desc": "Bonus action: teleport up to 15 feet to an unoccupied space in dim light or darkness."
+    }
+  ]
+}

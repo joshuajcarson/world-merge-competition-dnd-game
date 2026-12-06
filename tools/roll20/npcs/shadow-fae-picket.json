@@ -1,0 +1,51 @@
+{
+  "name": "Shadow Fae Picket",
+  "size": "Small",
+  "type": "fey",
+  "alignment": "Neutral",
+  "ac": 12,
+  "hp": {
+    "average": 7,
+    "formula": "2d6"
+  },
+  "speed": "30 ft.",
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 10,
+    "int": 8,
+    "wis": 10,
+    "cha": 8
+  },
+  "senses": "darkvision 60 ft., passive Perception 10",
+  "languages": "Sylvan, Elvish",
+  "cr": "1/8",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "A Shadow Fae conscript holding the Moon Elves' line out of fear.",
+  "traits": [
+    {
+      "name": "Conscript",
+      "desc": "Flees if no Moon Elf is within 30 feet of it at the start of its turn."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Spear",
+      "attack": {
+        "type": "Melee or Ranged",
+        "tohit": "+4",
+        "distance": "5 ft. or range 20/60 ft.",
+        "target": "one target",
+        "dmg1": "1d6+2",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 5 (1d6 + 2) piercing damage."
+    }
+  ],
+  "bonus_actions": [
+    {
+      "name": "Shadow Hop",
+      "desc": "Bonus action: teleport up to 15 feet to an unoccupied space in dim light or darkness."
+    }
+  ]
+}

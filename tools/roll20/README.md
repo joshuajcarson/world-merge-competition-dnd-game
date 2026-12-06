@@ -50,8 +50,12 @@ check. Launch the game from `app.roll20.net/campaigns/search`.
   of the zoom bar.
 - **Create Page > Upload Background** builds a page straight from an image (page name,
   folder, image). There's no Art Library drag and no manual fit.
-- Battlemaps: 22 x 15 units at 70 px, grid on. The grid may not match the image
-  exactly, so align it by eye in Page Settings.
+- Battlemaps: 33 x 23 units at 70 px, grid on (22 x 15 for encounters built before
+  2026-12-05). The grid may not match an uploaded image exactly, so align it by eye in
+  Page Settings.
+- **Drawn battlemaps** (the default for fight nodes since 2026-12-06) don't upload
+  anything: a script in `drawn/` draws the map with Roll20's own paths and texts. See the
+  `roll20-map-drawer` skill, `draw_helpers.js` and `check_drawn.js`.
 - Backdrops: grid off. From the console:
   `Campaign.pages.models.find(p => p.get('name') === NAME).save({showgrid:false})`.
 - Untick "Take me to the map layer" to skip the layer tour. The GM view jumps to the
@@ -209,3 +213,25 @@ Still open:
   freshly dropped token.
 - Militia, Ironquill, Bettany Cole and Carol have no sheets; the encounter runs them as
   narration (see Militia Help in its Combat Notes).
+
+### The Holdout (Session 13)
+
+Source: `encounters/the-holdout.md`. All of it is in the page folder
+"Session 13 - The Holdout", in node order. **Nothing has been played yet.**
+
+| Node | Page | Image or script |
+|---|---|---|
+| A The Door | backdrop, no grid | `maps/the-holdout__node-a.png` |
+| B The Picket | 33x23 grid, drawn | `drawn/the-holdout__node-b.js` |
+| C The Larder | 33x23 grid, drawn | `drawn/the-holdout__node-c.js` |
+| The Hunger Bell | backdrop, no grid | `maps/the-holdout__hunger-bell.png` |
+| D The Drill Yard | backdrop, no grid | `maps/the-holdout__node-d.png` |
+| E The Moon Tower | 33x23 grid, drawn | `drawn/the-holdout__node-e.js` |
+| F The Booth and the Moon Throne | 33x23 grid, drawn | `drawn/the-holdout__node-f.js` |
+| Ending: First Completion | backdrop, no grid | `maps/the-holdout__ending.png` |
+
+Still open:
+
+- No character sheets yet: Shadow Fae Picket and Lantern-Bearer, Moon Elf Hunter, Netter
+  and Butcher, the Head Chef, and the defectors Vashti, Sorrel, Pell and Ilvara. Their
+  statblocks are in `npcs/`, built by `build_npcs.py`.
