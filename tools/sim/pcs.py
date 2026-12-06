@@ -195,6 +195,7 @@ def build(name, store, mod_override=None):
         return f"{int(n) * (1 + (level >= 5) + (level >= 11) + (level >= 17))}d{size}"
 
     attacks, saves_atk = [], []
+    deflect = None
     seen = set()
     for v in s.on("Attack"):
         a = jl(v.get("attack"), {})
@@ -206,6 +207,9 @@ def build(name, store, mod_override=None):
         for d in dmg:
             d["dice"] = scale(d["dice"], lvl)
         typ = a.get("type")
+        if any(d["type"] == "reduce damage" for d in dmg):     # Deflect Attacks: a reaction, not an attack
+            deflect = dmg[0]
+            continue
         if typ in ("Melee", "Ranged") and not a.get("abilityBonus"):   # weapon with no ability set: STR melee, DEX ranged
             a["abilityBonus"] = "Strength" if typ == "Melee" else "Dexterity"
             dmg = [dmg_of(d, a["abilityBonus"]) for d in kids if d["type"] == "Damage" and s.active(d)]
@@ -266,6 +270,7 @@ def build(name, store, mod_override=None):
         "spell_dc": spell_dc, "spellcasting": AB3.get(cast_ab),
         "slots": {k: slots[k] for k in sorted(slots)},
         "spells": spells, "attacks": attacks, "save_attacks": saves_atk, "heals": heals,
+        "deflect": deflect and {"dice": deflect["dice"], "bonus": deflect["bonus"]},
         "resources": resources, "resistances": [r for r in resist if r], "features": feats,
     }
 

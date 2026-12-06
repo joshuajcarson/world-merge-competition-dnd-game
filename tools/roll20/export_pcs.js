@@ -8,14 +8,14 @@
   const PCS = {
     'Phil Bernard (He Is Risen Indeed)': 'phil-bernard',
     'Mitch Saddlerash': 'mitch-saddlerash',
-    'Gesus Christ': 'sesug-tsirch',
+    'Gesus Christ 2 (He is Risen)': 'sesug-tsirch',   // "Gesus Christ" is a broken old sheet
     'Jack Mercer': 'jack-mercer',
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   window.__exportPcs = async () => {
     const done = [];
     for (const [name, slug] of Object.entries(PCS)) {
-      const c = Campaign.characters.models.find(x => x.get('name') === name);
+      const c = Campaign.characters.models.find(x => x.get('name').trim() === name);   // Roll20 names can carry stray spaces
       if (!c) { done.push(name + ': NOT FOUND'); continue; }
       const store = () => c.attribs.models.find(a => a.get('name') === 'store');
       if (!store()) { c.attribs.fetch(c.attribs); for (let i = 0; i < 20 && !store(); i++) await sleep(250); }

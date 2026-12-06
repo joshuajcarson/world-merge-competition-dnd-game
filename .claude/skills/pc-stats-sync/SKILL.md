@@ -14,7 +14,8 @@ description: Pull the player characters' current stats from the Roll20 game into
    Competition, then Launch. The built-in browser fails Roll20's Cloudflare check.
 3. If the party changed (a new PC, or a renamed character), edit `PCS` in
    `tools/roll20/export_pcs.js` first. It maps each Roll20 name to its `world/people/<slug>`.
-   The game also holds old campaigns' PCs, so don't pick them by `controlledby`.
+   The game also holds old campaigns' PCs and broken sheets (David's live one is "Gesus Christ 2 (He
+   is Risen)", not "Gesus Christ"), so don't pick them by `controlledby`.
 4. In `javascript_tool`:
    `(0,eval)(await (await fetch('http://127.0.0.1:8765/export_pcs.js')).text()); await __exportPcs()`.
    Every line should say `204`.

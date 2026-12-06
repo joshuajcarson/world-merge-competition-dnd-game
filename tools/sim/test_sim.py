@@ -32,12 +32,14 @@ assert net["cond"] == "restrained" and net["escape"] == 12
 cleaver = sim.Monster("moon-elf-butcher").attacks[0]
 assert cleaver["dmg2"] == (2, 6, 0) and cleaver["dmg2_if"] == "restrained"
 
-# PC profiles: the numbers read off the Roll20 sheets on 2026-12-06 (update when the sheets change)
-SHEET = {"jack-mercer": (48, 19), "mitch-saddlerash": (41, 17), "phil-bernard": (54, 17), "sesug-tsirch": (29, 15)}
+# PC profiles: the numbers read off the Roll20 sheets on 2026-12-06; Gesus from his new sheet 'Gesus Christ 2 (He is Risen)' (update when the sheets change)
+SHEET = {"jack-mercer": (48, 19), "mitch-saddlerash": (41, 17), "phil-bernard": (54, 17), "sesug-tsirch": (38, 17)}
 profs = {p["slug"]: p for p in sim.load_party()}
 for slug, (hp, ac) in SHEET.items():
     if slug in profs:
         assert (profs[slug]["hp_max"], profs[slug]["ac"]) == (hp, ac), (slug, profs[slug]["hp_max"], profs[slug]["ac"])
+
+assert not any(a["name"] == "Deflect Attack" for p in profs.values() for a in p["attacks"])
 
 # a trivial fight is won, an impossible one is lost
 easy = {"id": "x", "waves": [{"round": 1, "foes": {"shadow-fae-picket": 1}}]}

@@ -272,6 +272,7 @@
       "temp": false
     }
   ],
+  "deflect": null,
   "resources": {
     "Healing Hands": {
       "max": 1,
