@@ -25,6 +25,12 @@ like watching something try to render correctly and fail.
 Use this exact framing sentence-for-sentence at the start and end of every
 prompt; only the middle (the creature description) changes per subject.
 
+**Exception: portraits started from a sketch (img2img).** Leave out the glitch framing
+and the glitch colour language. On 2026-12-06 the streaks fought the sketch and smeared
+the props, and the DM asked for them to be removed. These prompts are plain character
+art with the Layer 2 palette on clothing and light. See `tools/image-gen/README.md`,
+"Starting a portrait from a sketch".
+
 ## Layer 2 — Origin-World Palettes
 
 Pick based on the creature's `origin` field. Describe the corruption itself

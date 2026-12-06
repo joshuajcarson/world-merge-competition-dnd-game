@@ -72,6 +72,7 @@ Only if the user wants a map for a specific node — not by default for every no
 - **Non-fight beats:** a **Scene Backdrop** (see `references/battlemap-style.md`).
 - A Forge **Battlemap Prompt** (`references/battlemap-style.md`,
   `tools/image-gen/generate_battlemap.py`) only if the DM asks for a painted map.
+- The node's creatures go into Roll20 with the `roll20-npc-loader` skill.
 
 ### 10. Report
 
