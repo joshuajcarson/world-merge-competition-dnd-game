@@ -13,7 +13,9 @@ The game uses the **"D&D Fifth Edition (5E & 5.5E)"** character sheet.
 | `maps/` | Encounter images sized for Roll20's 70 px grid. Battlemaps are 1540x1050 (22x15 squares, 5 ft each). Theater-of-the-mind backdrops are 1540 px wide at their own aspect ratio. | `build_maps.py` |
 | `tokens/` | Transparent 512x512 token PNGs cut from the portraits. | `build_tokens.py` |
 | `npcs/` | One statblock per creature as JSON. Use it as a reference when entering a sheet. | `build_npcs.py` |
-| `sheet_fill.js` | Browser-console helpers that fill an NPC sheet by script. | written by hand |
+| `import_npc.js` | Browser-console importer: one `npcs/*.json` becomes a finished sheet on this game's 5.5 sheet. | written by hand |
+| `serve.py` | Serves this folder to the Roll20 page on localhost:8765. | written by hand |
+| `sheet_fill.js` | Older browser-console helpers that fill an NPC sheet piece by piece. | written by hand |
 
 Run the scripts from the repo root. They need Pillow (`build_maps.py`) and
 `opencv-python-headless` + `numpy` (`build_tokens.py`). `build_npcs.py` uses only the
@@ -35,9 +37,10 @@ python tools/roll20/build_npcs.py
 - **`build_npcs.py`** holds the statblocks as Python dicts. Edit them there when the
   markdown changes. The JSON follows the format of
   [ByteBard97/roll20-5e-npc-json-importer](https://github.com/ByteBard97/roll20-5e-npc-json-importer),
-  but that importer targets the classic "D&D 5e by Roll20" sheet and **has never been
-  run** against this game's sheet. Sheets have been filled by hand or with
-  `sheet_fill.js`.
+  but that Mod importer writes the classic sheet's flat attributes (`npc_ac`,
+  `repeating_npcaction_*`), and this game uses the 5.5 sheet (`dnd2024byroll20`), which
+  keeps an NPC in one JSON attribute. So it can't be used here. `import_npc.js` reads the
+  same JSON and writes the 5.5 sheet instead.
 
 ## Working in Roll20
 
@@ -77,6 +80,31 @@ call `file_upload`, tag the right one with JS (each call allows 10 MB):
 Re-tag for every dialog. Don't guess refs: a wrong ref uploads to the wrong place.
 
 ### Characters and statblocks
+
+**Use `import_npc.js` (since 2026-12-06).** It turns a `npcs/*.json` file into a
+finished sheet in a few seconds, with no form clicks:
+
+1. Run `python tools/roll20/serve.py`, which serves this folder on port 8765 with the
+   CORS headers the Roll20 page needs to `fetch` from it. A plain
+   `python -m http.server` doesn't send them.
+2. In the editor (`javascript_tool`):
+   `(0,eval)(await (await fetch('http://127.0.0.1:8765/import_npc.js')).text())`, then
+   `await __importNpc(await (await fetch('http://127.0.0.1:8765/npcs/<slug>.json')).json())`.
+   It updates a character with the same name or creates a new one.
+3. `javascript_tool` gives up after 45 s, so for many NPCs run the loop as a background
+   promise and poll it (`window.__job = (async () => {...})()`).
+4. Upload the avatar and token (next section). Then call `__tokenBars(name, squares, ac, hp)`.
+
+How it works: the 5.5 sheet stores an NPC as five attributes. Everything that matters is
+in `store`, a JSON object whose `integrants` hold abilities, AC, HP, features, attacks,
+damage and proficiencies. `c.attribs.fetch(c.attribs)` loads the attributes without
+opening the sheet. The importer clones the template NPC (Gemified Thrall), strips its
+content, and writes the statblock in. It follows rules 3 and 4 below on its own: save
+actions become Attack Saves, and `dmg2` becomes a second Damage entry. The JSON has no
+place for a melee attack's reach when it is not in `distance`, and extra speeds (fly,
+climb) haven't been tested yet.
+
+The older by-hand route:
 
 1. **Journal > + Character** creates a character with a random name and opens its edit
    dialog. Set the name with `form_input` and click **Save Changes**.
@@ -232,6 +260,7 @@ Source: `encounters/the-holdout.md`. All of it is in the page folder
 
 Still open:
 
-- No character sheets yet: Shadow Fae Picket and Lantern-Bearer, Moon Elf Hunter, Netter
-  and Butcher, the Head Chef, and the defectors Vashti, Sorrel, Pell and Ilvara. Their
-  statblocks are in `npcs/`, built by `build_npcs.py`.
+- Characters: Shadow Fae Picket and Lantern-Bearer, Moon Elf Hunter, Netter and Butcher,
+  the Head Chef, and the defectors Vashti, Sorrel, Pell and Ilvara. All ten were imported
+  with `import_npc.js`, with avatar, token and AC/HP bars, and all tokens are 1x1. They are
+  not in a journal folder yet.

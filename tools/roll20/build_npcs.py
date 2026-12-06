@@ -362,7 +362,8 @@ npcs["moon-elf-butcher"] = {
     "traits": [FEY_ANC, SMELL, STARVING, SPAWNED],
     "actions": [
         {"name": "Multiattack", "desc": "Two Cleaver attacks."},
-        atk("Cleaver", "Melee", "+5", "5 ft.", "1d8+3", "slashing", "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target."),
+        dict(atk("Cleaver", "Melee", "+5", "5 ft.", "1d8+3", "slashing", "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target (second damage entry; roll it only then)."),
+             attack=dict(atk("", "Melee", "+5", "5 ft.", "1d8+3", "slashing", "")["attack"], dmg2="2d6", type2="slashing")),
     ],
     "bonus_actions": [{"name": "Dinner Bell (Recharge 5-6)", "desc": "Each allied elf within 60 feet that can hear it moves up to half its speed toward the nearest Bloodied non-elf, without provoking opportunity attacks."}],
 }
@@ -383,6 +384,29 @@ npcs["the-head-chef"] = {
         {"name": "Moonlit Lance (Recharge 5-6)", "desc": "30-foot line. DC 13 Constitution save: 16 (3d10) radiant damage, half on a success."},
     ],
 }
+
+
+def defector(base, name, bio, traits=(), actions=()):
+    """A named Holdout defector: the base elf's statblock plus its perk (encounter, Hunted Defectors)."""
+    d = json.loads(json.dumps(npcs[base]))
+    d.update(name=name, alignment="Chaotic Neutral", bio=bio)
+    d["traits"] = [t for t in d["traits"] if t["name"] != "Starving"] + list(traits)
+    d["actions"] += list(actions)
+    return d
+
+
+npcs["vashti-glass-of-night"] = defector("moon-elf-hunter", "Vashti Glass-of-Night",
+    "Watchtower scout at the Picket (Node B). Defects if the party doesn't attack first.",
+    [{"name": "Watchtower Eyes", "desc": "Knows where the next wave will spawn one round early; the party can't be surprised by reinforcements. Knows the Booth is above the Moon Throne."}])
+npcs["sorrel-quietspoon"] = defector("moon-elf-hunter", "Sorrel Quietspoon",
+    "The Larder's cook (Node C), who has never eaten what he cooks. Knows the ration ledger (clue 4).",
+    actions=[{"name": "Feed (1/Fight)", "desc": "One creature within 5 feet regains 2d4 + 2 hit points."}])
+npcs["pell-ninthmoon"] = defector("moon-elf-netter", "Pell Ninthmoon",
+    "Drill Yard veteran (Node D), killed by contestants 312 times. Fair fights, mostly.",
+    [{"name": "Turned Net", "desc": "His Net targets hostile elves."}])
+npcs["ilvara-moonhook"] = defector("moon-elf-butcher", "Ilvara Moonhook",
+    "A Drill Yard sergeant (Node D) who stopped eating. Strong, angry.",
+    [{"name": "The Usher's Top Target", "desc": "Once she turns, every wave goes for her first."}])
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

@@ -1,0 +1,67 @@
+{
+  "name": "Pell Ninthmoon",
+  "size": "Medium",
+  "type": "humanoid (elf)",
+  "alignment": "Chaotic Neutral",
+  "ac": 13,
+  "hp": {
+    "average": 27,
+    "formula": "5d8+5"
+  },
+  "speed": "30 ft.",
+  "abilities": {
+    "str": 14,
+    "dex": 14,
+    "con": 12,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+  },
+  "senses": "darkvision 60 ft., passive Perception 11",
+  "languages": "Common, Elvish",
+  "cr": "1",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "Drill Yard veteran (Node D), killed by contestants 312 times. Fair fights, mostly.",
+  "traits": [
+    {
+      "name": "Fey Ancestry",
+      "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."
+    },
+    {
+      "name": "Smell of Plenty",
+      "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."
+    },
+    {
+      "name": "Spawned Talent",
+      "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."
+    },
+    {
+      "name": "Turned Net",
+      "desc": "His Net targets hostile elves."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Net",
+      "desc": "Range 15 ft. DC 12 Dexterity save or Restrained (escape DC 12; the net has AC 10, 5 HP)."
+    },
+    {
+      "name": "Hooked Glaive",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+4",
+        "distance": "10 ft.",
+        "target": "one target",
+        "dmg1": "1d10+2",
+        "type1": "slashing"
+      },
+      "desc": "Hit: 7 (1d10 + 2) slashing damage."
+    }
+  ],
+  "bonus_actions": [
+    {
+      "name": "Reel In",
+      "desc": "Pulls a creature it has Restrained up to 10 feet toward it."
+    }
+  ]
+}

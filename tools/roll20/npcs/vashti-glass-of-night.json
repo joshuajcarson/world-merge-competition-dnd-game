@@ -1,0 +1,72 @@
+{
+  "name": "Vashti Glass-of-Night",
+  "size": "Medium",
+  "type": "humanoid (elf)",
+  "alignment": "Chaotic Neutral",
+  "ac": {
+    "value": 14,
+    "notes": "leather armor"
+  },
+  "hp": {
+    "average": 16,
+    "formula": "3d8+3"
+  },
+  "speed": "35 ft.",
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+  },
+  "senses": "darkvision 60 ft., passive Perception 11",
+  "languages": "Common, Elvish",
+  "cr": "1/2",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "Watchtower scout at the Picket (Node B). Defects if the party doesn't attack first.",
+  "traits": [
+    {
+      "name": "Fey Ancestry",
+      "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."
+    },
+    {
+      "name": "Smell of Plenty",
+      "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."
+    },
+    {
+      "name": "Spawned Talent",
+      "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."
+    },
+    {
+      "name": "Watchtower Eyes",
+      "desc": "Knows where the next wave will spawn one round early; the party can't be surprised by reinforcements. Knows the Booth is above the Moon Throne."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Longbow",
+      "attack": {
+        "type": "Ranged",
+        "tohit": "+5",
+        "distance": "range 150/600 ft.",
+        "target": "one target",
+        "dmg1": "1d8+3",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 7 (1d8 + 3) piercing damage."
+    },
+    {
+      "name": "Shortsword",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+5",
+        "distance": "5 ft.",
+        "target": "one target",
+        "dmg1": "1d6+3",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 6 (1d6 + 3) piercing damage."
+    }
+  ]
+}

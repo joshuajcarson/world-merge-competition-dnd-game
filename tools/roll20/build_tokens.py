@@ -9,6 +9,8 @@ flat or gradient backgrounds and can clip thin parts (Deacon's dangling chime).
 """
 from pathlib import Path
 
+import sys
+
 import cv2
 import numpy as np
 
@@ -43,6 +45,17 @@ SOURCES = {
     "big-bar-bar": "assets/images/npcs/big-bar-bar.png",
     "aether-coyote": "assets/images/races/aether-coyotes.png",
     "moonmaw": "assets/images/npcs/moonmaw.png",
+    # The Holdout
+    "shadow-fae-picket": "assets/images/npcs/shadow-fae-picket.png",
+    "shadow-fae-lantern-bearer": "assets/images/npcs/shadow-fae-lantern-bearer.png",
+    "moon-elf-hunter": "assets/images/npcs/moon-elf-hunter.png",
+    "moon-elf-netter": "assets/images/npcs/moon-elf-netter.png",
+    "moon-elf-butcher": "assets/images/npcs/moon-elf-butcher.png",
+    "the-head-chef": "assets/images/npcs/the-head-chef.png",
+    "vashti-glass-of-night": "assets/images/npcs/vashti-glass-of-night.png",
+    "sorrel-quietspoon": "assets/images/npcs/sorrel-quietspoon.png",
+    "pell-ninthmoon": "assets/images/npcs/pell-ninthmoon.png",
+    "ilvara-moonhook": "assets/images/npcs/ilvara-moonhook.png",
 }
 
 
@@ -57,6 +70,10 @@ CIRCLE = {
     "gemified-thrall": (540, 330, 310),
     "gem-works-duergar": (516, 210, 320),
     "big-bar-bar": (522, 250, 310),
+    # The Holdout: painted backdrops / rocks
+    "shadow-fae-picket": (512, 470, 450),
+    "vashti-glass-of-night": (430, 360, 360),
+    "sorrel-quietspoon": (450, 300, 300),
 }
 
 
@@ -116,7 +133,10 @@ def to_token(img, alpha):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    only = set(sys.argv[1:])  # optional: build just these names
     for name, rel in SOURCES.items():
+        if only and name not in only:
+            continue
         img = cv2.imread(str(ROOT / rel))
         if name in CIRCLE:
             tok = circle_token(img, *CIRCLE[name])
