@@ -56,9 +56,11 @@
         "distance": "5 ft.",
         "target": "one target",
         "dmg1": "1d8+3",
-        "type1": "slashing"
+        "type1": "slashing",
+        "dmg2": "2d6",
+        "type2": "slashing"
       },
-      "desc": "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target."
+      "desc": "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target (second damage entry; roll it only then)."
     }
   ],
   "bonus_actions": [
