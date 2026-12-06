@@ -39,7 +39,8 @@ DM tooling lives in `.claude/skills/`.
 | `campaign-chronicle` | Captures or drafts session notes and world notes, cross-linked and indexed. Also writes Token Prompts for portrait art. |
 | `encounter-weaver` | Designs extended encounters that branch between skill challenges and combat. Also writes Scene Backdrop prompts. |
 | `pc-stats-sync` | Pulls the PCs' current stats from the Roll20 sheets into `tools/sim/pcs/`. |
-| `encounter-sim` | Writes a simulator spec for an encounter, runs it, and explains what to retune. |
+| `encounter-sim` | Writes a simulator spec for an encounter, runs it, tries fixes side by side, and writes tuning dials into the encounter file. |
+| `encounter-dials` | Mid-session: reads a fight's tuning dials and says what to change when real play runs hotter or colder than the plan. |
 | `roll20-map-drawer` | Draws a node's battlemap straight into Roll20 with its drawing tools, from a re-runnable script in `tools/roll20/drawn/`. |
 
 ## Conventions

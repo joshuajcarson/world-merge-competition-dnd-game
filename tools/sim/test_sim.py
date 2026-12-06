@@ -80,4 +80,32 @@ if "mitch-saddlerash" in profs:
         strikes += f.log[("used", "mitch-saddlerash", "Agile Strikes")]
     assert strikes > 0
 
+# compare.py edits and dials.py placement
+import compare, dials  # noqa: E402
+spec = {"fights": [{"id": "A", "waves": [{"round": 1, "foes": {"h": 3, "p": 2}}, {"round": 2, "foes": {"h": 4}}]},
+                   {"id": "B", "rest_chance": 0.5, "waves": [{"round": 1, "foes": {"p": 1}}]}]}
+v = compare.apply(spec, [{"fight": "*", "wave": "start", "foe": "h", "add": -2}, {"fight": "B", "set": {"rest_chance": 1}},
+                         {"fight": "A", "wave": 2, "foe": "h", "to": 0}])
+assert v["fights"][0]["waves"][0]["foes"] == {"h": 1, "p": 2} and v["fights"][0]["waves"][1]["foes"] == {}
+assert v["fights"][1]["rest_chance"] == 1 and spec["fights"][0]["waves"][0]["foes"]["h"] == 3
+assert dials.with_count(spec["fights"][0], 0, "p", 0)["waves"][0]["foes"] == {"h": 3}
+md = """### Node A — X
+
+**Composition (Low):**
+- *Start:* 3 h.
+
+After.
+
+**Exit:** on.
+
+### Node B — Y
+
+**Exit:** end.
+"""
+md = dials.insert(md, "Node A", "<!-- sim-dials:A -->T1<!-- /sim-dials -->", "A")
+md = dials.insert(md, "Node B", "<!-- sim-dials:B -->T<!-- /sim-dials -->", "B")
+md = dials.insert(md, "Node A", "<!-- sim-dials:A -->T2<!-- /sim-dials -->", "A")
+assert md.index("3 h.") < md.index("T2") < md.index("After.") and "T1" not in md
+assert md.index("Node B") < md.index("-->T<") < md.index("**Exit:** end.")
+
 print("ok")

@@ -1,6 +1,6 @@
 ---
 name: encounter-sim
-description: Check whether an encounter is tuned right by simulating it 1,000+ times against the party's current stats. Translates an encounter file's fights (waves, terrain levers, allies, boss) into a spec in tools/sim/encounters/, runs tools/sim/sim.py, and explains which fights are too hard, too easy or swingy and which bosses fold. Use when the user asks "is this encounter balanced/too hard/too easy", "simulate the fight", "tune this encounter", "will the boss last", or after encounter-weaver drafts combat nodes.
+description: Check whether an encounter is tuned right by simulating it 1,000+ times against the party's current stats. Translates an encounter file's fights (waves, terrain levers, allies, boss) into a spec in tools/sim/encounters/, runs tools/sim/sim.py, and explains which fights are too hard, too easy or swingy and which bosses fold. Use when the user asks "is this encounter balanced/too hard/too easy", "simulate the fight", "tune this encounter", "will the boss last", or after encounter-weaver drafts combat nodes. Also tries fixes side by side (compare.py) and writes mid-session tuning dials into the encounter file (dials.py).
 ---
 
 # Encounter Sim
@@ -51,12 +51,44 @@ Read the report, then tell the user, in this order:
    in its own right.
 4. What it couldn't model (the report's last section), so the user can discount accordingly.
 
-## 4. Suggest fixes, and prove them
+## 4. Find the cause, then prove the fixes
 
-For each problem, try one or two concrete changes in a copy of the spec in the scratchpad
-(drop a wave, halve a group, add a short rest, raise a lever's chance), re-run, and report the
-before and after numbers. Change the encounter file itself only if the user asks. When it
-changes, update the spec to match and save a fresh report.
+1. **Find who deals the damage.** The report's "damage to the party" line names it. In this
+   campaign it has usually been a ranged group with many bodies (Moon Elf Hunters), not the boss:
+   lots of small attacks, Starving-style advantage on bloodied PCs, and concentration checks.
+   Check the creature's statblock and how many of it act in round 1.
+2. **Check it isn't the model.** Read the report's "Not modelled" list. If a missing rule clearly
+   flatters one side (no disadvantage, a PC's key feature not used), fix the simulator first
+   (`sim.py`, with a check in `test_sim.py`), re-run, and say how much it moved. The user corrects
+   tactics too ("Mitch would be in melee"): model it, don't argue.
+3. **Try two to four small fixes at once** with `tools/sim/compare.py` (README section 4). Write
+   the variants file in the scratchpad. Good first candidates: fewer of the damage dealer in the
+   opening group, halve a reinforcement wave, a guaranteed short rest, a higher lever chance.
+4. **Report a before/after table** (full clear, TPK, each fight's session and fresh win) and
+   recommend the smallest change that gets every fight's fresh win near 90% without making the
+   finale a walkover. Change the encounter file only if the user asks.
+
+When the user picks a fix:
+
+- Change the encounter file's Composition lines, its XP totals (Hunter 100, Netter 200, Butcher
+  700...: the Combat Notes list them), and the sample run's counts. A rest needs a reason in the
+  fiction, written into the node.
+- Change the spec to match, re-run, and save the report.
+
+## 5. Tuning dials
+
+When the encounter is final (or the user asks), write the dials into the encounter file:
+
+```
+python tools/sim/dials.py tools/sim/encounters/<slug>.yaml --out tools/sim/reports/<slug>-dials.md --write
+```
+
+It takes about a minute per fight, so run it in the background. It puts a table under each
+combat node's Composition: the foe groups that swing the result most, each with the win rate
+(rested / worn) at the written count and two either side. These are the DM's levers during play
+(the `encounter-dials` skill reads them). Re-run whenever the party or the fights change. If a
+fight's node heading isn't `### Node <id> `, add `node: <heading text>` to that fight in the
+spec.
 
 ## Guardrails
 
@@ -64,4 +96,4 @@ changes, update the spec to match and save a fresh report.
   a guide ("about 40%"), never as a promise.
 - Don't change PC stats to make an encounter work. The point is to test it against the party
   as it is.
-- Commit the spec and the report with the encounter on the `claude-code` branch workflow.
+- Commit the spec, the report and the dials report with the encounter on the `claude-code` branch workflow.
