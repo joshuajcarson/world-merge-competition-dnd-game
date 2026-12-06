@@ -6,14 +6,14 @@ type: npc
 origin: aether
 tags: [aether, coyote, alpha, pack, briarwood-mall, session-12]
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 source: campaign-chronicle
 player_known: false
 species: "Aether Coyote (alpha)"
 role: "Alpha of the Aether Coyote pack that hunts Briarwood's geese"
 faction: null
 status: alive
-first_seen: null
+first_seen: 12
 image: assets/images/npcs/moonmaw.png
 ---
 
