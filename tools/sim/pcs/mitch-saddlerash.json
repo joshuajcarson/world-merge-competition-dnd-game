@@ -1,0 +1,324 @@
+{
+  "name": "Mitch Saddlerash",
+  "class": "Bard",
+  "subclass": "College of Dance",
+  "species": "Aasimar",
+  "level": 5,
+  "pb": 3,
+  "abilities": {
+    "str": 8,
+    "dex": 16,
+    "con": 13,
+    "int": 10,
+    "wis": 12,
+    "cha": 18
+  },
+  "mods": {
+    "str": -1,
+    "dex": 3,
+    "con": 1,
+    "int": 0,
+    "wis": 1,
+    "cha": 4
+  },
+  "saves": {
+    "str": -1,
+    "dex": 6,
+    "con": 1,
+    "int": 0,
+    "wis": 1,
+    "cha": 7
+  },
+  "hp_max": 41,
+  "hp_current": 30,
+  "ac": 17,
+  "speed": 30,
+  "initiative": 3,
+  "hit_die": "d8",
+  "hit_dice": 5,
+  "spell_dc": 15,
+  "spellcasting": "cha",
+  "slots": {
+    "1": 4,
+    "2": 3,
+    "3": 2
+  },
+  "spells": {
+    "Message": 0,
+    "Minor Illusion": 0,
+    "Healing Word": 1,
+    "Faerie Fire": 1,
+    "Hypnotic Pattern": 3,
+    "Dissonant Whispers": 1,
+    "Mirror Image": 2,
+    "Detect Magic": 1,
+    "Vicious Mockery": 0,
+    "Phantasmal Force": 2,
+    "Light": 0,
+    "Shatter": 2,
+    "Enlarge/Reduce": 2
+  },
+  "attacks": [
+    {
+      "name": "Dagger (Finesse)",
+      "kind": "melee",
+      "to_hit": 6,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": 3,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "20/60 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Dagger (Thrown)",
+      "kind": "ranged",
+      "to_hit": 6,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": 3,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "20/60 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Inner Radiance",
+      "kind": "auto",
+      "to_hit": null,
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 3,
+          "type": "radiant",
+          "gwf": false
+        }
+      ],
+      "repeat": 1,
+      "range": "",
+      "spell_level": null,
+      "aoe": {
+        "shape": "Emanation",
+        "size": "10 ft"
+      },
+      "on_hit": ""
+    },
+    {
+      "name": "Unarmed Strike (Dex)",
+      "kind": "melee",
+      "to_hit": 6,
+      "damage": [
+        {
+          "dice": "1d8",
+          "bonus": 3,
+          "type": "bludgeoning",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    }
+  ],
+  "save_attacks": [
+    {
+      "name": "Hypnotic Pattern",
+      "dc": 15,
+      "save": "wis",
+      "damage": [],
+      "half": false,
+      "on_fail": "Have the Charmed condition, and while Charmed, the creature has the Incapacitated condition and a Speed of 0.",
+      "aoe": {
+        "shape": "Cube",
+        "size": "30 ft"
+      },
+      "spell_level": 3
+    },
+    {
+      "name": "Oil (Creature or Object)",
+      "dc": 14,
+      "save": "dex",
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 5,
+          "type": "fire",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "Doused in Oil",
+      "aoe": {},
+      "spell_level": null
+    },
+    {
+      "name": "Phantasmal Force",
+      "dc": 15,
+      "save": "int",
+      "damage": [
+        {
+          "dice": "2d8",
+          "bonus": 0,
+          "type": "psychic",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "You create a phantasmal object, creature, or other phenomenon that is no larger than a 10-foot Cube and that is perceivable only to the target for the duration. An affected target can even take damage from the illusion if the phantasm represents a dangerous creature or hazard. On each of your turns, such a phantasm can deal 2d8 Psychic damage to the target if it is in the phantasm's area or within 5 feet of the phantasm. The target perceives the damage as a type appropriate to the illusion.",
+      "aoe": {
+        "shape": "Cube",
+        "size": "10 foot"
+      },
+      "spell_level": 2
+    },
+    {
+      "name": "Shatter",
+      "dc": 15,
+      "save": "con",
+      "damage": [
+        {
+          "dice": "3d8",
+          "bonus": 0,
+          "type": "thunder",
+          "gwf": false
+        }
+      ],
+      "half": true,
+      "on_fail": "Take 3d8 Thunder damage.",
+      "aoe": {
+        "shape": "Sphere",
+        "size": "10 foot radius"
+      },
+      "spell_level": 2
+    },
+    {
+      "name": "Enlarge Reduce Unwilling Target",
+      "dc": 15,
+      "save": "con",
+      "damage": [],
+      "half": false,
+      "on_fail": "",
+      "aoe": {},
+      "spell_level": 2
+    },
+    {
+      "name": "Vicious Mockery",
+      "dc": 15,
+      "save": "wis",
+      "damage": [
+        {
+          "dice": "2d6",
+          "bonus": 0,
+          "type": "psychic",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "Take 1d6 Psychic damage and have Disadvantage on the next attack roll it makes before the end of its next turn.",
+      "aoe": {},
+      "spell_level": 0
+    },
+    {
+      "name": "Faerie Fire",
+      "dc": 15,
+      "save": "dex",
+      "damage": [],
+      "half": false,
+      "on_fail": "Each creature in the Cube is outlined in the chosen color, shed Dim Light in a 10-foot radius, and can't benefit from the invisible condition.",
+      "aoe": {
+        "shape": "Cube",
+        "size": "20 foot"
+      },
+      "spell_level": 1
+    },
+    {
+      "name": "Dissonant Whispers",
+      "dc": 15,
+      "save": "wis",
+      "damage": [
+        {
+          "dice": "3d6",
+          "bonus": 0,
+          "type": "psychic",
+          "gwf": false
+        }
+      ],
+      "half": true,
+      "on_fail": "Takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can, using the safest route.",
+      "aoe": {},
+      "spell_level": 1
+    }
+  ],
+  "heals": [
+    {
+      "name": "Healing Hands Healing",
+      "dice": "2d4",
+      "bonus": 0,
+      "temp": false
+    },
+    {
+      "name": "Healing Word Healing",
+      "dice": "2d4",
+      "bonus": 4,
+      "temp": false
+    }
+  ],
+  "resources": {
+    "Healing Hands": {
+      "max": 1,
+      "current": 0,
+      "recovery": "long"
+    },
+    "Celestial Revelation": {
+      "max": 1,
+      "current": 0,
+      "recovery": "long"
+    },
+    "Luck Points": {
+      "max": 3,
+      "current": 1,
+      "recovery": "long"
+    },
+    "Bardic Inspiration": {
+      "max": 4,
+      "current": 2,
+      "recovery": "short"
+    },
+    "Moonmaw's Fang Charges": {
+      "max": 3,
+      "current": 3,
+      "recovery": "long"
+    }
+  },
+  "resistances": [
+    "necrotic",
+    "radiant"
+  ],
+  "features": [
+    "Ability Score Improvement",
+    "Bardic Inspiration",
+    "Celestial Resistance",
+    "Celestial Revelation",
+    "Darkvision",
+    "Dazzling Footwork",
+    "Expertise",
+    "Font of Inspiration",
+    "Healing Hands",
+    "Jack of All Trades",
+    "Light Bearer",
+    "Lucky",
+    "Moonmaw's Fang (Borrowed Voice)",
+    "Moonmaw's Fang (Run It to Ground)",
+    "Spellcasting"
+  ],
+  "slug": "mitch-saddlerash"
+}

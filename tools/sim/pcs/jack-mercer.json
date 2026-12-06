@@ -1,0 +1,361 @@
+{
+  "name": "Jack Mercer",
+  "class": "Artificer",
+  "subclass": "Armorer",
+  "species": "Goliath",
+  "level": 5,
+  "pb": 3,
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 16,
+    "int": 18,
+    "wis": 10,
+    "cha": 10
+  },
+  "mods": {
+    "str": -1,
+    "dex": 2,
+    "con": 3,
+    "int": 4,
+    "wis": 0,
+    "cha": 0
+  },
+  "saves": {
+    "str": -1,
+    "dex": 2,
+    "con": 3,
+    "int": 4,
+    "wis": 0,
+    "cha": 0
+  },
+  "hp_max": 48,
+  "hp_current": 35,
+  "ac": 19,
+  "speed": 35,
+  "initiative": 2,
+  "hit_die": "d8",
+  "hit_dice": 5,
+  "spell_dc": 15,
+  "spellcasting": "int",
+  "slots": {
+    "1": 4,
+    "2": 2
+  },
+  "spells": {
+    "Mending": 0,
+    "Mirror Image": 2,
+    "Guidance": 0,
+    "Detect Magic": 1,
+    "Thunderwave": 1,
+    "Shatter": 2,
+    "Cure Wounds": 1,
+    "Faerie Fire": 1,
+    "Shield": 1,
+    "Mage Hand": 0,
+    "Magic Missile": 1,
+    "Feather Fall": 1,
+    "Grease": 1
+  },
+  "attacks": [
+    {
+      "name": "Dagger (Off-Hand)",
+      "kind": "ranged",
+      "to_hit": 2,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": 0,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "20/60 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Dagger (Thrown)",
+      "kind": "ranged",
+      "to_hit": 2,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": -1,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "20/60 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Dagger (Finesse)",
+      "kind": "melee",
+      "to_hit": 5,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": 2,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "20/60 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Dagger",
+      "kind": "melee",
+      "to_hit": 2,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": -1,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    },
+    {
+      "name": "Magic Missile",
+      "kind": "auto",
+      "to_hit": null,
+      "damage": [
+        {
+          "dice": "1d4",
+          "bonus": 1,
+          "type": "force",
+          "gwf": false
+        }
+      ],
+      "repeat": 3,
+      "range": "120 feet",
+      "spell_level": 1,
+      "aoe": {},
+      "on_hit": ""
+    },
+    {
+      "name": "Torch",
+      "kind": "melee",
+      "to_hit": 2,
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 1,
+          "type": "fire",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": "On a hit, the target takes 1 Fire damage."
+    },
+    {
+      "name": "Thunder Pulse",
+      "kind": "melee",
+      "to_hit": 7,
+      "damage": [
+        {
+          "dice": "1d8",
+          "bonus": 4,
+          "type": "thunder",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": "A creature hit by the pulse has Disadvantage on attack rolls against targets other than you until the start of your next turn."
+    },
+    {
+      "name": "Unarmed Strike",
+      "kind": "melee",
+      "to_hit": 2,
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 0,
+          "type": "bludgeoning",
+          "gwf": false
+        }
+      ],
+      "range": "5 ft.",
+      "spell_level": null,
+      "on_hit": ""
+    }
+  ],
+  "save_attacks": [
+    {
+      "name": "Shatter",
+      "dc": 15,
+      "save": "con",
+      "damage": [
+        {
+          "dice": "3d8",
+          "bonus": 0,
+          "type": "thunder",
+          "gwf": false
+        }
+      ],
+      "half": true,
+      "on_fail": "Take 3d8 Thunder damage.",
+      "aoe": {
+        "shape": "Sphere",
+        "size": "10 foot radius"
+      },
+      "spell_level": 2
+    },
+    {
+      "name": "Oil (Creature or Object)",
+      "dc": 13,
+      "save": "dex",
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 5,
+          "type": "fire",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "Doused in Oil",
+      "aoe": {},
+      "spell_level": null
+    },
+    {
+      "name": "Faerie Fire",
+      "dc": 15,
+      "save": "dex",
+      "damage": [],
+      "half": false,
+      "on_fail": "Each creature in the Cube is outlined in the chosen color, shed Dim Light in a 10-foot radius, and can't benefit from the invisible condition.",
+      "aoe": {
+        "shape": "Cube",
+        "size": "20 foot"
+      },
+      "spell_level": 1
+    },
+    {
+      "name": "Utilize Caltrops",
+      "dc": 15,
+      "save": "dex",
+      "damage": [
+        {
+          "dice": "",
+          "bonus": 1,
+          "type": "piercing",
+          "gwf": false
+        }
+      ],
+      "half": false,
+      "on_fail": "1 piercing damage & speed reduced to 0",
+      "aoe": {
+        "shape": "Square",
+        "size": "5 ft"
+      },
+      "spell_level": null
+    },
+    {
+      "name": "Thunderwave",
+      "dc": 15,
+      "save": "con",
+      "damage": [
+        {
+          "dice": "2d8",
+          "bonus": 0,
+          "type": "thunder",
+          "gwf": false
+        }
+      ],
+      "half": true,
+      "on_fail": "Takes 2d8 Thunder damage and is pushed 10 feet away from you.",
+      "aoe": {
+        "shape": "Cube",
+        "size": "15 foot"
+      },
+      "spell_level": 1
+    },
+    {
+      "name": "Grease",
+      "dc": 15,
+      "save": "dex",
+      "damage": [],
+      "half": false,
+      "on_fail": "Have the Prone condition.",
+      "aoe": {
+        "shape": "Square",
+        "size": "10 foot"
+      },
+      "spell_level": 1
+    }
+  ],
+  "heals": [
+    {
+      "name": "False Life Temporary Hit Points",
+      "dice": "2d4",
+      "bonus": 4,
+      "temp": true
+    },
+    {
+      "name": "Cure Wounds Healing",
+      "dice": "2d8",
+      "bonus": 4,
+      "temp": false
+    },
+    {
+      "name": "Defensive Field Temp HP",
+      "dice": "",
+      "bonus": 5,
+      "temp": true
+    }
+  ],
+  "resources": {
+    "Cloud's Jaunt": {
+      "max": 3,
+      "current": 3,
+      "recovery": "long"
+    },
+    "Tinker's Magic": {
+      "max": 4,
+      "current": 0,
+      "recovery": "long"
+    },
+    "Large Form": {
+      "max": 1,
+      "current": 1,
+      "recovery": "long"
+    },
+    "Magic Items": {
+      "max": 2,
+      "current": 0,
+      "recovery": "long"
+    }
+  },
+  "resistances": [],
+  "features": [
+    "Ability Score Improvement",
+    "Arcane Armor",
+    "Armor Model",
+    "Armorer Spells",
+    "Cloud's Jaunt (Cloud Giant Ancestry)",
+    "Crafter",
+    "Extra Attack",
+    "Giant Ancestry",
+    "Large Form",
+    "Magic Item Plan - Bag of Holding",
+    "Magic Item Plan - Shield +1",
+    "Magic Item Plan - Wand of Secrets",
+    "Magic Item Plan - Weapon +1",
+    "Powerful Build",
+    "Replicate Magic Item",
+    "Spellcasting",
+    "Tinker's Magic",
+    "Tools of the Trade"
+  ],
+  "slug": "jack-mercer"
+}

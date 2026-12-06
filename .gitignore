@@ -13,3 +13,6 @@ __pycache__/
 
 # Unpicked image candidates from --count batches
 tools/image-gen/candidates/
+
+# Raw Roll20 PC sheet dumps (tools/roll20/export_pcs.js); tools/sim/pcs/ holds the committed profiles
+tools/roll20/pcs/
