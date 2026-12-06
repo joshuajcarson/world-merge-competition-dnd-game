@@ -80,6 +80,39 @@ class ForgeClient:
             seeds = [base + i for i in range(len(images))]
         return list(zip(images, seeds))
 
+    def img2img(self, init_image, prompt, denoising_strength=0.65, pose_image=None,
+                pose_model="controlnet_openpose_sdxl_xinsir [d0333a45]", pose_weight=0.8,
+                count=1, seed=-1, **kw):
+        """Repaint a base image (raw PNG bytes) from the prompt. Returns [(png_bytes, seed), ...].
+
+        denoising_strength: how much Forge may change the base. About 0.55-0.7 keeps the
+        layout and props of a rough sketch while replacing its flat shapes with detail.
+        pose_image: an OpenPose skeleton PNG (already a skeleton, so no preprocessor) that
+        locks the body pose through the ControlNet.
+        Other keywords (negative_prompt, width, height, steps, cfg_scale, sampler_name) go
+        to Forge as in txt2img.
+        """
+        payload = dict(kw, prompt=prompt, init_images=[base64.b64encode(init_image).decode()],
+                       denoising_strength=denoising_strength, seed=seed, n_iter=count, batch_size=1)
+        if pose_image is not None:
+            payload["alwayson_scripts"] = {"ControlNet": {"args": [{
+                "enabled": True, "image": base64.b64encode(pose_image).decode(),
+                "module": "None", "model": pose_model, "weight": pose_weight,
+                "resize_mode": "Crop and Resize", "control_mode": "Balanced",
+            }]}}
+        r = requests.post(f"{self.base_url}/sdapi/v1/img2img", json=payload, timeout=1200)
+        r.raise_for_status()
+        data = r.json()
+        images = [base64.b64decode(img) for img in data["images"]][:count]  # ControlNet appends its map
+        try:
+            seeds = json.loads(data["info"])["all_seeds"]
+        except (KeyError, ValueError, TypeError):
+            seeds = []
+        if len(seeds) < len(images):
+            base = seed if seed >= 0 else 0
+            seeds = [base + i for i in range(len(images))]
+        return list(zip(images, seeds))
+
     def upscale(self, image_bytes, upscaler_1="4x-UltraSharp", target_width=1400, target_height=1050):
         """Runs an image through Forge's extras upscaler. Returns raw PNG bytes."""
         encoded = base64.b64encode(image_bytes).decode("utf-8")
