@@ -64,10 +64,14 @@ Then add a line to the **Entries** list in `encounters/README.md` so it's reacha
 ### 9. Battlemap art (optional)
 
 Only if the user wants a map for a specific node — not by default for every node.
-Read `references/battlemap-style.md` and add a **Battlemap Prompt** under that node.
-If the DM wants the image itself, follow `tools/image-gen/generation-loop.md` with
-`python tools/image-gen/generate_battlemap.py <slug> --node "<node>" --count 4`,
-then `--pick <seed>`.
+
+- **Fight nodes:** draw the battlemap in Roll20 with the `roll20-map-drawer` skill, and put
+  its one-line **Battlemap.** entry under the node. Since 2026-12-06 the DM prefers these to
+  Forge-generated maps: the image model kept dropping or misplacing the very features the
+  node's Environment section depends on.
+- **Non-fight beats:** a **Scene Backdrop** (see `references/battlemap-style.md`).
+- A Forge **Battlemap Prompt** (`references/battlemap-style.md`,
+  `tools/image-gen/generate_battlemap.py`) only if the DM asks for a painted map.
 
 ### 10. Report
 

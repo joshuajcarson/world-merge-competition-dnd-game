@@ -1,0 +1,73 @@
+{
+  "name": "The Head Chef",
+  "size": "Medium",
+  "type": "humanoid (elf)",
+  "alignment": "Neutral Evil",
+  "ac": 15,
+  "hp": {
+    "average": 75,
+    "formula": "10d8+30"
+  },
+  "speed": "30 ft.",
+  "abilities": {
+    "str": 14,
+    "dex": 18,
+    "con": 16,
+    "int": 12,
+    "wis": 14,
+    "cha": 14
+  },
+  "senses": "darkvision 60 ft., passive Perception 12",
+  "languages": "Common, Elvish",
+  "cr": "4",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "The Moonfall Front's original boss. Guards the Last Bell and won't leave the dais.",
+  "traits": [
+    {
+      "name": "Fey Ancestry",
+      "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."
+    },
+    {
+      "name": "Smell of Plenty",
+      "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."
+    },
+    {
+      "name": "Starving",
+      "desc": "Advantage on attack rolls against Bloodied creatures."
+    },
+    {
+      "name": "Spawned Talent",
+      "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."
+    },
+    {
+      "name": "Plate Up",
+      "desc": "When a creature within 30 feet drops to 0 hit points, the Chef gains 10 temporary hit points."
+    },
+    {
+      "name": "Front of House",
+      "desc": "Stays on the dais and won't chase."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Multiattack",
+      "desc": "Two Carving Knife attacks, or one Moonlit Lance."
+    },
+    {
+      "name": "Carving Knife",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+6",
+        "distance": "5 ft.",
+        "target": "one target",
+        "dmg1": "1d8+4",
+        "type1": "slashing"
+      },
+      "desc": "Hit: 8 (1d8 + 4) slashing damage."
+    },
+    {
+      "name": "Moonlit Lance (Recharge 5-6)",
+      "desc": "30-foot line. DC 13 Constitution save: 16 (3d10) radiant damage, half on a success."
+    }
+  ]
+}

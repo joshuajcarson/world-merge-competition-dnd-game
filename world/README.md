@@ -62,6 +62,16 @@ Worldbuilding notes for the 23rd Cohort of the World Merge Competition.
 - [Bar-Bar Brute](npcs/bar-bar-brute.md) — rank-and-file bugbear of the Bar Bar Clan.
 - [Big Bar-Bar](npcs/big-bar-bar.md) — the clan's undefeated war-chief, 20 feet of reach.
 - [Gem Works Duergar](npcs/gem-works-duergar.md) — the duergar running the Gem Works under siege.
+- [Moon Elf Hunter](npcs/moon-elf-hunter.md) — Rank-and-file Moon Elf talent: an archer spawned to be fun for contestants to fight, starving because the set's Aether has run dry.
+- [Moon Elf Netter](npcs/moon-elf-netter.md) — Moon Elf talent that nets contestants and reels them in for the Butchers.
+- [Moon Elf Butcher](npcs/moon-elf-butcher.md) — A Moon Elf sergeant: a broad, scarred elf in a stained apron who carves what the Netters catch.
+- [The Head Chef](npcs/the-head-chef.md) — The Moonfall Front's original boss, guarding the Last Bell at the Moon Throne.
+- [Shadow Fae Picket](npcs/shadow-fae-picket.md) — A Shadow Fae conscript holding the Moon Elves' line out of fear, not loyalty.
+- [Shadow Fae Lantern-Bearer](npcs/shadow-fae-lantern-bearer.md) — A Shadow Fae conscript carrying a lantern that pours out darkness instead of light.
+- [Vashti Glass-of-Night](npcs/vashti-glass-of-night.md) — A Moon Elf watchtower scout who smells that the party is "full" and won't shoot them; a potential defector.
+- [Sorrel Quietspoon](npcs/sorrel-quietspoon.md) — A Moon Elf cook in the Larder who has never eaten what he cooks; a potential defector.
+- [Pell Ninthmoon](npcs/pell-ninthmoon.md) — A Moon Elf Netter who has been killed by contestants three hundred and twelve times; a potential defector.
+- [Ilvara Moonhook](npcs/ilvara-moonhook.md) — A Moon Elf sergeant who stopped eating; strong, angry, and the Usher's top target once she defects.
 
 ## Places
 

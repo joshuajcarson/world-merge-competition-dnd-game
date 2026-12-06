@@ -50,6 +50,6 @@ battlemap:
   # Upscale pass, to land near Roll20-friendly sizes.
   upscaler: "4x-UltraSharp"
   # Upscale is not cropped: the result matches target_height and the width follows
-  # the generated aspect ratio (about 1528x1048 from a 1216x832 generation).
+  # the generated aspect ratio (about 2353x1610 from a 1216x832 generation).
   target_width: 1400
-  target_height: 1050
+  target_height: 1610   # 23 Roll20 squares; maps are 33x23 since 2026-12-05

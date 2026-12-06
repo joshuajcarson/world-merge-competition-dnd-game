@@ -288,6 +288,102 @@ npcs["moonmaw"] = {
     "bonus_actions": [{"name": "Static Skip (Recharge 4-6)", "desc": "Teleports up to 30 feet to an unoccupied space it can see, and can take a creature it is grappling with it."}],
 }
 
+# The Holdout (Moonfall Front). Source: encounters/the-holdout.md, Combat Notes.
+FEY_ANC = {"name": "Fey Ancestry", "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."}
+SMELL = {"name": "Smell of Plenty", "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."}
+STARVING = {"name": "Starving", "desc": "Advantage on attack rolls against Bloodied creatures."}
+SPAWNED = {"name": "Spawned Talent", "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."}
+SHADOW_HOP = {"name": "Shadow Hop", "desc": "Bonus action: teleport up to 15 feet to an unoccupied space in dim light or darkness."}
+
+npcs["shadow-fae-picket"] = {
+    "name": "Shadow Fae Picket", "size": "Small", "type": "fey", "alignment": "Neutral",
+    "ac": 12, "hp": {"average": 7, "formula": "2d6"}, "speed": "30 ft.",
+    "abilities": {"str": 8, "dex": 14, "con": 10, "int": 8, "wis": 10, "cha": 8},
+    "senses": "darkvision 60 ft., passive Perception 10", "languages": "Sylvan, Elvish", "cr": "1/8",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "A Shadow Fae conscript holding the Moon Elves' line out of fear.",
+    "traits": [{"name": "Conscript", "desc": "Flees if no Moon Elf is within 30 feet of it at the start of its turn."}],
+    "actions": [atk("Spear", "Melee or Ranged", "+4", "5 ft. or range 20/60 ft.", "1d6+2", "piercing", "Hit: 5 (1d6 + 2) piercing damage.")],
+    "bonus_actions": [SHADOW_HOP],
+}
+
+npcs["shadow-fae-lantern-bearer"] = {
+    "name": "Shadow Fae Lantern-Bearer", "size": "Small", "type": "fey", "alignment": "Neutral",
+    "ac": 13, "hp": {"average": 16, "formula": "3d6+6"}, "speed": "30 ft.",
+    "abilities": {"str": 8, "dex": 14, "con": 14, "int": 10, "wis": 10, "cha": 8},
+    "senses": "darkvision 60 ft., passive Perception 10", "languages": "Sylvan, Elvish", "cr": "1/2",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "A Shadow Fae conscript whose lantern pours out darkness instead of light.",
+    "traits": [{"name": "Conscript", "desc": "Flees if no Moon Elf is within 30 feet of it at the start of its turn."}],
+    "actions": [
+        {"name": "Multiattack", "desc": "Two Dart attacks."},
+        atk("Dart", "Ranged", "+4", "range 20/60 ft.", "1d4+2", "piercing", "Hit: 4 (1d4 + 2) piercing damage."),
+        {"name": "Gloom Lantern", "desc": "Magical darkness fills a 10-foot radius around the lantern and moves with it, until the Bearer is incapacitated or the lantern breaks (AC 10, 5 HP)."},
+    ],
+    "bonus_actions": [SHADOW_HOP],
+}
+
+npcs["moon-elf-hunter"] = {
+    "name": "Moon Elf Hunter", "size": "Medium", "type": "humanoid (elf)", "alignment": "Neutral Evil",
+    "ac": {"value": 14, "notes": "leather armor"}, "hp": {"average": 16, "formula": "3d8+3"}, "speed": "35 ft.",
+    "abilities": {"str": 10, "dex": 16, "con": 12, "int": 10, "wis": 12, "cha": 10},
+    "senses": "darkvision 60 ft., passive Perception 11", "languages": "Common, Elvish", "cr": "1/2",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "Spawned talent of the Moonfall Front, built to be fun for contestants to fight and starving for Aether.",
+    "traits": [FEY_ANC, SMELL, STARVING, SPAWNED],
+    "actions": [
+        atk("Longbow", "Ranged", "+5", "range 150/600 ft.", "1d8+3", "piercing", "Hit: 7 (1d8 + 3) piercing damage."),
+        atk("Shortsword", "Melee", "+5", "5 ft.", "1d6+3", "piercing", "Hit: 6 (1d6 + 3) piercing damage."),
+    ],
+}
+
+npcs["moon-elf-netter"] = {
+    "name": "Moon Elf Netter", "size": "Medium", "type": "humanoid (elf)", "alignment": "Neutral Evil",
+    "ac": 13, "hp": {"average": 27, "formula": "5d8+5"}, "speed": "30 ft.",
+    "abilities": {"str": 14, "dex": 14, "con": 12, "int": 10, "wis": 12, "cha": 10},
+    "senses": "darkvision 60 ft., passive Perception 11", "languages": "Common, Elvish", "cr": "1",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "Spawned talent that nets contestants and reels them in for the Butchers.",
+    "traits": [FEY_ANC, SMELL, SPAWNED],
+    "actions": [
+        {"name": "Net", "desc": "Range 15 ft. DC 12 Dexterity save or Restrained (escape DC 12; the net has AC 10, 5 HP)."},
+        atk("Hooked Glaive", "Melee", "+4", "10 ft.", "1d10+2", "slashing", "Hit: 7 (1d10 + 2) slashing damage."),
+    ],
+    "bonus_actions": [{"name": "Reel In", "desc": "Pulls a creature it has Restrained up to 10 feet toward it."}],
+}
+
+npcs["moon-elf-butcher"] = {
+    "name": "Moon Elf Butcher", "size": "Medium", "type": "humanoid (elf)", "alignment": "Neutral Evil",
+    "ac": {"value": 15, "notes": "studded leather, apron"}, "hp": {"average": 58, "formula": "9d8+18"}, "speed": "30 ft.",
+    "abilities": {"str": 16, "dex": 14, "con": 14, "int": 10, "wis": 12, "cha": 10},
+    "senses": "darkvision 60 ft., passive Perception 11", "languages": "Common, Elvish", "cr": "3",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "A Moon Elf sergeant who carves what the Netters catch.",
+    "traits": [FEY_ANC, SMELL, STARVING, SPAWNED],
+    "actions": [
+        {"name": "Multiattack", "desc": "Two Cleaver attacks."},
+        atk("Cleaver", "Melee", "+5", "5 ft.", "1d8+3", "slashing", "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target."),
+    ],
+    "bonus_actions": [{"name": "Dinner Bell (Recharge 5-6)", "desc": "Each allied elf within 60 feet that can hear it moves up to half its speed toward the nearest Bloodied non-elf, without provoking opportunity attacks."}],
+}
+
+npcs["the-head-chef"] = {
+    "name": "The Head Chef", "size": "Medium", "type": "humanoid (elf)", "alignment": "Neutral Evil",
+    "ac": 15, "hp": {"average": 75, "formula": "10d8+30"}, "speed": "30 ft.",
+    "abilities": {"str": 14, "dex": 18, "con": 16, "int": 12, "wis": 14, "cha": 14},
+    "senses": "darkvision 60 ft., passive Perception 12", "languages": "Common, Elvish", "cr": "4",
+    "init_tiebreaker": "@{dexterity}/100",
+    "bio": "The Moonfall Front's original boss. Guards the Last Bell and won't leave the dais.",
+    "traits": [FEY_ANC, SMELL, STARVING, SPAWNED,
+               {"name": "Plate Up", "desc": "When a creature within 30 feet drops to 0 hit points, the Chef gains 10 temporary hit points."},
+               {"name": "Front of House", "desc": "Stays on the dais and won't chase."}],
+    "actions": [
+        {"name": "Multiattack", "desc": "Two Carving Knife attacks, or one Moonlit Lance."},
+        atk("Carving Knife", "Melee", "+6", "5 ft.", "1d8+4", "slashing", "Hit: 8 (1d8 + 4) slashing damage."),
+        {"name": "Moonlit Lance (Recharge 5-6)", "desc": "30-foot line. DC 13 Constitution save: 16 (3d10) radiant damage, half on a success."},
+    ],
+}
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for key, data in npcs.items():

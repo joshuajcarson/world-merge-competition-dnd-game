@@ -1,0 +1,70 @@
+{
+  "name": "Moon Elf Butcher",
+  "size": "Medium",
+  "type": "humanoid (elf)",
+  "alignment": "Neutral Evil",
+  "ac": {
+    "value": 15,
+    "notes": "studded leather, apron"
+  },
+  "hp": {
+    "average": 58,
+    "formula": "9d8+18"
+  },
+  "speed": "30 ft.",
+  "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+  },
+  "senses": "darkvision 60 ft., passive Perception 11",
+  "languages": "Common, Elvish",
+  "cr": "3",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "A Moon Elf sergeant who carves what the Netters catch.",
+  "traits": [
+    {
+      "name": "Fey Ancestry",
+      "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."
+    },
+    {
+      "name": "Smell of Plenty",
+      "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."
+    },
+    {
+      "name": "Starving",
+      "desc": "Advantage on attack rolls against Bloodied creatures."
+    },
+    {
+      "name": "Spawned Talent",
+      "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Multiattack",
+      "desc": "Two Cleaver attacks."
+    },
+    {
+      "name": "Cleaver",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+5",
+        "distance": "5 ft.",
+        "target": "one target",
+        "dmg1": "1d8+3",
+        "type1": "slashing"
+      },
+      "desc": "Hit: 7 (1d8 + 3) slashing damage. Tenderize: +7 (2d6) slashing against a Restrained target."
+    }
+  ],
+  "bonus_actions": [
+    {
+      "name": "Dinner Bell (Recharge 5-6)",
+      "desc": "Each allied elf within 60 feet that can hear it moves up to half its speed toward the nearest Bloodied non-elf, without provoking opportunity attacks."
+    }
+  ]
+}

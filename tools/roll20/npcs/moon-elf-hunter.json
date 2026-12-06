@@ -1,0 +1,72 @@
+{
+  "name": "Moon Elf Hunter",
+  "size": "Medium",
+  "type": "humanoid (elf)",
+  "alignment": "Neutral Evil",
+  "ac": {
+    "value": 14,
+    "notes": "leather armor"
+  },
+  "hp": {
+    "average": 16,
+    "formula": "3d8+3"
+  },
+  "speed": "35 ft.",
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+  },
+  "senses": "darkvision 60 ft., passive Perception 11",
+  "languages": "Common, Elvish",
+  "cr": "1/2",
+  "init_tiebreaker": "@{dexterity}/100",
+  "bio": "Spawned talent of the Moonfall Front, built to be fun for contestants to fight and starving for Aether.",
+  "traits": [
+    {
+      "name": "Fey Ancestry",
+      "desc": "Advantage on saving throws against being charmed. Magic can't put it to sleep."
+    },
+    {
+      "name": "Smell of Plenty",
+      "desc": "Knows the location of any non-elf humanoid within 60 feet. It can smell Aether."
+    },
+    {
+      "name": "Starving",
+      "desc": "Advantage on attack rolls against Bloodied creatures."
+    },
+    {
+      "name": "Spawned Talent",
+      "desc": "When it dies it dissolves into silver and can step out of a moonwell in a later wave, memory wiped."
+    }
+  ],
+  "actions": [
+    {
+      "name": "Longbow",
+      "attack": {
+        "type": "Ranged",
+        "tohit": "+5",
+        "distance": "range 150/600 ft.",
+        "target": "one target",
+        "dmg1": "1d8+3",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 7 (1d8 + 3) piercing damage."
+    },
+    {
+      "name": "Shortsword",
+      "attack": {
+        "type": "Melee",
+        "tohit": "+5",
+        "distance": "5 ft.",
+        "target": "one target",
+        "dmg1": "1d6+3",
+        "type1": "piercing"
+      },
+      "desc": "Hit: 6 (1d6 + 3) piercing damage."
+    }
+  ]
+}
