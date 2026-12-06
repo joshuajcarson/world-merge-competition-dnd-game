@@ -144,6 +144,29 @@ turn into parchment world maps).
 Without `--count`, a run still makes one image and saves it straight into
 `assets/`, as before.
 
+## Starting a portrait from a sketch (img2img)
+
+Use this when a prompt alone keeps missing a prop or pose. Prompts failed three times to
+put the Netter's net in his hands; a sketch fixed it on the first try. Draw a rough
+flat-colour sketch that places the pose, props and palette, and an OpenPose skeleton. Forge
+then repaints the sketch from the Token Prompt:
+
+```
+python sketches/moon-elf-netter.py          # writes sketches/<slug>.png and <slug>.pose.png
+python generate_npc_portrait.py moon-elf-netter --count 4 \
+    --init sketches/moon-elf-netter.png --pose sketches/moon-elf-netter.pose.png --denoise 0.7
+```
+
+- `--denoise` sets how much Forge may change the base image.
+  - 0.6 keeps the sketch's flat shapes.
+  - 0.7–0.75 keeps the props and pose and adds real detail. This is the sweet spot.
+- `--pose` is a ControlNet skeleton (`controlnet_openpose_sdxl_xinsir`, installed in
+  Forge). `sketches/sketchlib.py` has `pose_image()` and the shared moon elf figure.
+- `--init` also takes a candidate image. A picked candidate at 0.5–0.6 gives small
+  variations of it, but won't change its art style.
+- Flat sketches pull the result toward a 2D cartoon look. Hair drawn down the front of
+  the chest turns into a beard. Draw hair behind the shoulders.
+
 ## Scene backdrops (theater of the mind)
 
 Some encounter nodes get a painterly *backdrop* instead of a gridded map (The

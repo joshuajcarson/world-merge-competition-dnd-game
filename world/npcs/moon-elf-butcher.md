@@ -6,9 +6,10 @@ type: npc
 origin: administration
 tags: [moon-elves, spawned-talent, encounter-mob, sergeant, the-holdout]
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 source: campaign-chronicle
 player_known: false
+image: assets/images/npcs/moon-elf-butcher.png
 ---
 
 # Moon Elf Butcher
@@ -19,13 +20,8 @@ See stat block in [The Holdout](../../encounters/the-holdout.md) (Combat Notes).
 
 ## DM Only
 
-**Token Prompt.** Glitch-Corrupted Render, per
-`.claude/skills/campaign-chronicle/references/monster-art-style.md`. Palette is a custom one for the Moonfall Front set: moon-silver and violet.
+**Token Prompt.** 3D render in the Moonfall Front palette (moon-silver and violet). The DM dropped the glitch effects for the Moon Elves on 2026-12-06: they fought the base-sketch approach.
 
 ```
-A 3D-rendered creature deliberately corrupted like a damaged digital file —
-datamoshing artifacts, torn and smeared polygon edges, color-channel
-splitting, streaks of pixel-sorted noise bleeding across parts of the
-image, set against a flat dark void. A male D&D moon elf man, fully clothed, a slender gaunt humanoid with very pale bluish-white skin, long pointed elf ears, long silver-white hair, hollow starving cheeks, unusually broad-shouldered, wearing a long blood-stained leather butcher's apron over dark armor, butcher's hooks hanging from the belt, a heavy meat cleaver in each hand. Full body, standing. Cold moon-silver and pale violet color-channel splitting bleeding off the cleavers.
-The overall effect should feel like watching something try to render correctly and fail.
+A detailed 3D-rendered character, realistic lighting and materials, set against a flat dark void. A male D&D moon elf man, fully clothed, a slender gaunt humanoid with very pale bluish-white skin, long pointed elf ears, long silver-white hair, hollow starving cheeks, wide unblinking glowing pale-blue eyes with tiny pinprick pupils, a manic too-wide grin, unusually broad-shouldered, wearing a huge brown leather butcher's apron that covers him from chest to shins, smeared with dark blood, over dark armor, butcher's hooks hanging from the belt, a heavy meat cleaver in each hand. Full body, standing. Cold moon-silver and pale violet rim light.
 ```

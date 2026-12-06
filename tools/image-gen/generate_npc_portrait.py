@@ -15,6 +15,8 @@ Usage:
 Pick from a batch instead of taking the first result:
     python generate_npc_portrait.py gildrot --count 4      # saves 4 candidates
     python generate_npc_portrait.py gildrot --pick 123456  # promotes one by its seed
+Start from a base image (a rough sketch that places the pose and props) instead of noise:
+    python generate_npc_portrait.py moon-elf-netter --count 4         --init sketches/moon-elf-netter.png --pose sketches/moon-elf-netter.pose.png --denoise 0.65
 Re-run --count to add more candidates if none are good. Candidates live in
 tools/image-gen/candidates/ (not committed); only the pick lands in assets/.
 """
@@ -89,6 +91,9 @@ def main():
     parser.add_argument("--count", type=int, default=1, help="Generate N candidates into tools/image-gen/candidates/ to choose from (default 1: save straight into assets/)")
     parser.add_argument("--pick", type=int, default=None, metavar="SEED", help="Promote the candidate with this seed into assets/ and update frontmatter; no generation")
     parser.add_argument("--extra-negative", default=None, help="Append to the negative prompt for this run, e.g. 'horns, minotaur'")
+    parser.add_argument("--init", default=None, help="Base image for img2img: Forge repaints it from the prompt")
+    parser.add_argument("--denoise", type=float, default=0.65, help="With --init: how much Forge may change the base (0-1)")
+    parser.add_argument("--pose", default=None, help="With --init: OpenPose skeleton PNG to lock the pose (ControlNet)")
     parser.add_argument("--config", default=None, help="Path to an alternate config.yaml")
     parser.add_argument("--out", default=None, help="Override output path (default: assets/images/<npcs|races>/<slug>.png)")
     parser.add_argument("--no-frontmatter", action="store_true", help="Don't write the image path back into the markdown file")
@@ -114,7 +119,13 @@ def main():
     full_prompt = prompt + build_lora_tag(pcfg.get("lora"))
 
     print(f"Generating portrait for '{args.slug}' from {note_path.relative_to(REPO_ROOT)} ...")
-    images = client.txt2img(
+    if args.init:
+        generate = lambda **kw: client.img2img(
+            Path(args.init).read_bytes(), denoising_strength=args.denoise,
+            pose_image=Path(args.pose).read_bytes() if args.pose else None, **kw)
+    else:
+        generate = client.txt2img
+    images = generate(
         prompt=full_prompt,
         negative_prompt=pcfg.get("negative_prompt", "") + (", " + args.extra_negative if args.extra_negative else ""),
         width=pcfg.get("width", 1024),
