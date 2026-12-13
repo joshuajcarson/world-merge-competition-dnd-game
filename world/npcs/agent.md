@@ -101,6 +101,11 @@ choice (let it in or resist), with a nosebleed either way so nobody can tell who
 is Agent actively reaching past broadcast and into a contestant's head for the first time on
 page — a real escalation of "it pushes back," not just a tonal beat. Keep whatever each player
 chose on record; it's a loaded thread for the next Agent-free zone the party finds.
+**On record:** [Sesug ("Geezus")](../people/sesug-tsirch.md) and
+[Jack](../people/jack-mercer.md) let it in. Neither knows the other did. Mitch's and Phil's choices
+aren't recorded. In [Session 13](../../sessions/13-we-are-the-snacks.md), Agent used that access:
+it privately asked both of them to take notes on the Holdout, the dungeon it can't see into or
+control.
 
 **It will break free.** This is a campaign-length arc thread, not a fact for
 Session 5: at some point — accumulated violations, an Administration attempt

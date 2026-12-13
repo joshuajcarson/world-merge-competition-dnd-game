@@ -90,3 +90,8 @@ halves visible rather than letting one absorb the other.
 human self; hasn't come up again since the transformation and doesn't need
 to unless the table brings it back — a detail to have on hand, not a thread
 to force.
+
+**Agent is in his head.** He let [Agent](../npcs/agent.md) in during
+[Session 10](../../sessions/10-the-wall-of-water.md). In
+[Session 13](../../sessions/13-we-are-the-snacks.md), Agent secretly asked him to take notes on the
+Holdout. [Jack](jack-mercer.md) got the same request and also let Agent in. Neither knows about the other.
