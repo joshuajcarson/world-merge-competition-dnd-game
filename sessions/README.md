@@ -2,6 +2,7 @@
 
 Session notes, newest first. Each note has a player-facing recap and a DM-only section.
 
+- **13** · 2026-12-10 — [We Are the Snacks](13-we-are-the-snacks.md)
 - **12** · 2026-12-03 — [Open Season](12-open-season.md)
 - **11** · 2026-11-19 — [The Underspill](11-the-underspill.md)
 - **10** · 2026-11-05 — [The Wall of Water](10-the-wall-of-water.md)

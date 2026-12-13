@@ -298,6 +298,8 @@ The Usher: *"Here come the RELIEF TROOPS for the Lost Scouts!"*
   anyone entering it or starting a turn in it). The palisade catches the next round.
 - **Moonwell:** each wave steps out of it. Capping it (DC 10 Athletics to tip a supply cart in,
   DC 10 Arcana to disrupt it, or a prank) **cancels every wave that hasn't arrived yet.**
+  *Any* way of stopping the light counts, not just these (ruled at the table, Session 13: Phil
+  capped it by falling face-first into it).
 
 **Composition (Low, 1,300 XP total):**
 - *Start:* 8 Shadow Fae Pickets, 1 Moon Elf Hunter, 1 Lantern-Bearer, 1 Netter.
