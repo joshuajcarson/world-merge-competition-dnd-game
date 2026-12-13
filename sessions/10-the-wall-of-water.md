@@ -61,8 +61,10 @@ the dam. As the party got ready to take Roy out, a wall of water arrived. It was
   stops where the notes stop.
 - **Roy's first appearance.** The table met Roy Teasdale here. His file's "What the Party Knows" has
   been updated, and `first_seen` is now 10.
-- **Gaps in the notes:** no record of how each player handled Agent's intrusion (let it in or resisted),
-  of how far the fight with Roy and the zombie dinosaurs got, or of what the Geezus power actually did
+- **Agent's intrusion:** [Geezus](../world/people/sesug-tsirch.md) and
+  [Jack](../world/people/jack-mercer.md) let Agent in (confirmed after Session 13). Neither knows the
+  other did. Mitch's and Phil's choices aren't recorded.
+- **Gaps in the notes:** no record of how far the fight with Roy and the zombie dinosaurs got, or of what the Geezus power actually did
   to Roy. Fill those in if the table remembers.
 - **Next:** the wave carries straight into [The Underspill](../encounters/the-underspill.md), the
   Session 11 encounter.

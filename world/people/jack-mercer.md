@@ -84,3 +84,8 @@ successfully got the mall's people to be less dirty. See
 keeps noticing the doors, rooms, and now the flooding arcade that shouldn't
 be there — a good default lens for surfacing the building's ongoing
 weirdness rather than spreading it evenly across the party.
+
+**Agent is in his head.** He let [Agent](../npcs/agent.md) in during
+[Session 10](../../sessions/10-the-wall-of-water.md). In
+[Session 13](../../sessions/13-we-are-the-snacks.md), Agent secretly asked him to take notes on the
+Holdout. [Sesug](sesug-tsirch.md) got the same request and also let Agent in. Neither knows about the other.

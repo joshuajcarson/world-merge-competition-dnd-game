@@ -73,9 +73,15 @@ None recorded.
   it. Ruling at the table: **stopping the light in any way counts as capping it**, not only the
   listed methods (tipping a cart, Arcana, a prank). The encounter file now says so, and the Larder's
   pantry moonwell works the same way.
-- **Clues not confirmed:** the notes don't say whether the party read the placard and quest card
-  (clues 1–2) or searched the gatehouse for the scouts' remains (clue 3). Ask at the start of next
-  session, or treat them as unfound.
+- **Clues:** the party read the placard (clue 1), but it didn't land. The players didn't take it as
+  a clue. All they have so far: something is weird here, and something like Agent is running the
+  dungeon. They haven't connected the placard, the quest card or the scouts' remains (clues 1–3)
+  to what the set is. Lean harder on clue 3 or the ledger (clue 4) in the Larder.
+- **Secret notes for Agent.** Besides the player who keeps the table notes, the DM secretly
+  messaged [Geezus](../world/people/sesug-tsirch.md) and [Jack](../world/people/jack-mercer.md) as
+  Agent, asking each to take notes. Both let Agent into their heads in
+  [Session 10](10-the-wall-of-water.md). Neither knows the other let Agent in, or that the other got
+  the same request.
 - **Agent and the door:** the notes say Agent *did* put the door there. The encounter file says
   Agent didn't and can't open it. Recorded as the notes put it; check which one the table heard.
 - **Next session:** 2026-12-17.
